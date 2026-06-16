@@ -1,24 +1,107 @@
 name: "Release dev container features"
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
+    inputs:
+      feature:
+        description: 'Specify a single feature name to package and push (optional)'
+        required: false
+        type: string
+  # push:
+  #   branches:
+  #     - main
+env:
+  # REGISTRY: registry.cn-beijing.aliyuncs.com
+  # USERNAME: ${{ secrets.ALIYUN_REGISTRY_USER }}
+  # PASSWORD: ${{ secrets.ALIYUN_REGISTRY_PASSWORD }}
+  # REGISTRY: container-utd0ij.swr-pro.myhuaweicloud.com
+  REGISTRY: swr.cn-north-4.myhuaweicloud.com
+  USERNAME: ${{ secrets.HUAWEI_PERSONAL_USERNAME }}
+  PASSWORD: ${{ secrets.HUAWEI_PERSONAL_PASSWORD }}
+
 
 jobs:
   deploy:
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    permissions:
-      packages: write
-      contents: write
+    env:
+      DOCKER_CONFIG: ${{ github.workspace }}/.docker
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: "Publish"
-        uses: devcontainers/action@v1
+      - name: Log in to SWR
+        uses: actions/docker-login-action@v4
         with:
-          publish-features: "true"
-          base-path-to-features: "./src"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          registry: ${{ env.REGISTRY }}
+          username: ${{ env.USERNAME }}
+          password: ${{ env.PASSWORD }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          mirror: https://registry.npmmirror.com/
+
+      - name: Install devcontainer CLI
+        run: npm install -g @devcontainers/cli
+
+      - name: Install oras
+        run: |
+          # curl -LO https://github.com/oras-project/oras/releases/latest/download/oras_linux_amd64.tar.gz
+          mkdir -p oras-install
+          tar -xzf ./.gitea/oras_1.3.2_linux_amd64.tar.gz -C oras-install
+          sudo mv oras-install/oras /usr/local/bin/
+          oras version
+
+      - name: Package and Push Features
+        shell: bash
+        working-directory: ./src
+        run: |
+          feature_input="${{ github.event.inputs.feature }}"
+
+          if [[ -n "$feature_input" ]]; then
+            feature_dir="${feature_input%/}"
+            [[ "$feature_dir" == */* ]] || feature_dir="./$feature_dir"
+            feature_dir="${feature_dir%/}/"
+
+            if [[ ! -f "${feature_dir}devcontainer-feature.json" ]]; then
+              echo "Feature not found: $feature_input"
+              exit 1
+            fi
+
+            feature_dirs=("$feature_dir")
+          else
+            feature_dirs=()
+            for dir in */; do
+              # 只处理包含 devcontainer-feature.json 的目录
+              [ -f "${dir}devcontainer-feature.json" ] || continue
+              feature_dirs+=("$dir")
+            done
+          fi
+
+          for dir in "${feature_dirs[@]}"; do
+            feature_name=$(basename "$dir")
+            echo "Processing feature: $feature_name"
+
+            # 从定义文件读取版本，无则用 latest
+            version=$(jq -r '.version // "latest"' "${dir}devcontainer-feature.json")
+            echo "Version: $version"
+
+            # 打包 Feature
+            devcontainer features package "$dir" -o ./.output
+            tgz_file=$(ls ./.output/devcontainer-feature-${feature_name}.tgz)
+            echo "Packaged: $tgz_file"
+
+            # 创建最小 config
+            echo '{}' > ./.output/config.json
+
+            # 推送到华为云 SWR（版本标签 + latest）
+            for tag in "$version" latest; do
+              oras push "${{ env.REGISTRY }}/devcontainer-feature/features/${feature_name}:${tag}" \
+                --config ./.output/config.json:application/vnd.devcontainers \
+                "${tgz_file}:application/vnd.devcontainers.layer.v1+tar" \
+                --artifact-type application/vnd.devcontainers
+            done
+
+            rm -rf ./.output
+          done
