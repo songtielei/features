@@ -1,8 +1,8 @@
 name: "Updates vendor 'aws_bash_completer' and 'aws_zsh_completer.sh' scripts"
 on:
   workflow_dispatch:
-  schedule:
-  - cron: '0 0 * * 0'  # Runs every Sunday at midnight UTC (adjust as needed)
+  # schedule:
+  # - cron: '0 0 * * 0'  # Runs every Sunday at midnight UTC (adjust as needed)
 
 jobs:
   fetch-latest-aws-completer-scripts:
