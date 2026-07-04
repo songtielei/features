@@ -11,6 +11,11 @@
             ],
             "default": "latest",
             "description": "Select or enter an anaconda version."
+        },
+        "anacondaBaseUrl": {
+            "type": "string",
+            "default": "https://repo.anaconda.com/archive",
+            "description": "Base URL used to download Anaconda archive files"
         }
     },
     "containerEnv": {

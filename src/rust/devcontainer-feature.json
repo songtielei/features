@@ -68,7 +68,17 @@
                 "rustfmt,clippy,rust-docs",
                 "llvm-tools-preview,rust-src,rustfmt"
             ]
-        }        
+        },        
+        "rustupBaseUrl": {
+            "type": "string",
+            "default": "https://static.rust-lang.org/rustup/dist",
+            "description": "Base URL for rustup distribution downloads"
+        },
+        "rustRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/rust-lang/rust",
+            "description": "Repository URL used for Rust version discovery"
+        }
     },
     "customizations": {
         "vscode": {

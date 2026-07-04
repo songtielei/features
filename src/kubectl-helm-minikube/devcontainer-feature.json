@@ -40,6 +40,41 @@
       "type": "string",
       "default": "v1.35.1",
       "description": "Fallback kubectl version to use when the latest stable version cannot be fetched"
+    },
+    "kubectlRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/kubernetes/kubernetes",
+      "description": "Repository URL used for kubectl version discovery"
+    },
+    "kubectlDownloadBaseUrl": {
+      "type": "string",
+      "default": "https://dl.k8s.io/release",
+      "description": "Base URL used to download kubectl binaries"
+    },
+    "helmRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/helm/helm",
+      "description": "Repository URL used for Helm version discovery"
+    },
+    "helmDownloadBaseUrl": {
+      "type": "string",
+      "default": "https://get.helm.sh",
+      "description": "Base URL used to download Helm archives"
+    },
+    "helmGpgKeysUrl": {
+      "type": "string",
+      "default": "https://raw.githubusercontent.com/helm/helm/main/KEYS",
+      "description": "URL used to download Helm signing keys"
+    },
+    "minikubeRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/kubernetes/minikube",
+      "description": "Repository URL used for Minikube version discovery"
+    },
+    "minikubeDownloadBaseUrl": {
+      "type": "string",
+      "default": "https://storage.googleapis.com/minikube/releases",
+      "description": "Base URL used to download Minikube binaries"
     }
   },
   "mounts": [

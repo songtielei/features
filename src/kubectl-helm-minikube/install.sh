@@ -24,7 +24,13 @@ HELM_SHA256="${HELM_SHA256:-"automatic"}"
 MINIKUBE_SHA256="${MINIKUBE_SHA256:-"automatic"}"
 USERNAME="${USERNAME:-"${_REMOTE_USER:-"automatic"}"}"
 
-HELM_GPG_KEYS_URI="https://raw.githubusercontent.com/helm/helm/main/KEYS"
+KUBECTL_REPO_URL="${KUBECTLREPOURL:-"https://github.com/kubernetes/kubernetes"}"
+KUBECTL_DOWNLOAD_BASE_URL="${KUBECTLDOWNLOADBASEURL:-"https://dl.k8s.io/release"}"
+HELM_REPO_URL="${HELMREPOURL:-"https://github.com/helm/helm"}"
+HELM_DOWNLOAD_BASE_URL="${HELDOWNLOADBASEURL:-"https://get.helm.sh"}"
+HELM_GPG_KEYS_URI="${HELMGPGKEYSURL:-"https://raw.githubusercontent.com/helm/helm/main/KEYS"}"
+MINIKUBE_REPO_URL="${MINIKUBEREPOURL:-"https://github.com/kubernetes/minikube"}"
+MINIKUBE_DOWNLOAD_BASE_URL="${MINIKUBEDOWNLOADBASEURL:-"https://storage.googleapis.com/minikube/releases"}"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
@@ -177,15 +183,15 @@ if [ ${KUBECTL_VERSION} != "none" ]; then
             KUBECTL_VERSION="${KUBECTL_FALLBACK_VERSION}"
         fi
     else
-        find_version_from_git_tags KUBECTL_VERSION https://github.com/kubernetes/kubernetes
+        find_version_from_git_tags KUBECTL_VERSION "${KUBECTL_REPO_URL}"
     fi
     if [ "${KUBECTL_VERSION::1}" != 'v' ]; then
         KUBECTL_VERSION="v${KUBECTL_VERSION}"
     fi
-    curl -sSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${architecture}/kubectl"
+    curl -sSL -o /usr/local/bin/kubectl "${KUBECTL_DOWNLOAD_BASE_URL}/${KUBECTL_VERSION}/bin/linux/${architecture}/kubectl"
     chmod 0755 /usr/local/bin/kubectl
     if [ "$KUBECTL_SHA256" = "automatic" ]; then
-        KUBECTL_SHA256="$(curl -sSL "https://dl.k8s.io/${KUBECTL_VERSION}/bin/linux/${architecture}/kubectl.sha256")"
+        KUBECTL_SHA256="$(curl -sSL "${KUBECTL_DOWNLOAD_BASE_URL}/${KUBECTL_VERSION}/bin/linux/${architecture}/kubectl.sha256")"
     fi
     ([ "${KUBECTL_SHA256}" = "dev-mode" ] || (echo "${KUBECTL_SHA256} */usr/local/bin/kubectl" | sha256sum -c -))
     if ! type kubectl > /dev/null 2>&1; then
@@ -238,8 +244,8 @@ get_helm() {
     HELM_VERSION=$1
     helm_filename="helm-${HELM_VERSION}-linux-${architecture}.tar.gz"
     tmp_helm_filename="/tmp/helm/${helm_filename}"
-    curl -sSL "https://get.helm.sh/${helm_filename}" -o "${tmp_helm_filename}"
-    curl -sSL "https://github.com/helm/helm/releases/download/${HELM_VERSION}/${helm_filename}.asc" -o "${tmp_helm_filename}.asc"
+    curl -sSL "${HELM_DOWNLOAD_BASE_URL}/${helm_filename}" -o "${tmp_helm_filename}"
+    curl -sSL "${HELM_REPO_URL}/releases/download/${HELM_VERSION}/${helm_filename}.asc" -o "${tmp_helm_filename}.asc"
 }
 
 # Get the list of GPG key servers that are reachable
@@ -277,7 +283,7 @@ get_gpg_key_servers() {
 if [ ${HELM_VERSION} != "none" ]; then
     # Install Helm, verify signature and checksum
     echo "Downloading Helm..."
-    helm_url="https://github.com/helm/helm"
+    helm_url="${HELM_REPO_URL}"
     find_version_from_git_tags HELM_VERSION "${helm_url}"
     if [ "${HELM_VERSION::1}" != 'v' ]; then
         HELM_VERSION="v${HELM_VERSION}"
@@ -304,8 +310,8 @@ if [ ${HELM_VERSION} != "none" ]; then
     fi
 
     if [ "${HELM_SHA256}" = "automatic" ]; then
-        curl -sSL "https://get.helm.sh/${helm_filename}.sha256" -o "${tmp_helm_filename}.sha256"
-        curl -sSL "https://github.com/helm/helm/releases/download/${HELM_VERSION}/${helm_filename}.sha256.asc" -o "${tmp_helm_filename}.sha256.asc"
+        curl -sSL "${HELM_DOWNLOAD_BASE_URL}/${helm_filename}.sha256" -o "${tmp_helm_filename}.sha256"
+        curl -sSL "${HELM_REPO_URL}/releases/download/${HELM_VERSION}/${helm_filename}.sha256.asc" -o "${tmp_helm_filename}.sha256.asc"
         if ! gpg --verify "${tmp_helm_filename}.sha256.asc" > /tmp/helm/gnupg/verify.log 2>&1; then
             echo "Verification failed!"
             cat /tmp/helm/gnupg/verify.log
@@ -341,16 +347,16 @@ if [ "${MINIKUBE_VERSION}" != "none" ]; then
     if [ "${MINIKUBE_VERSION}" = "latest" ] || [ "${MINIKUBE_VERSION}" = "lts" ] || [ "${MINIKUBE_VERSION}" = "current" ] || [ "${MINIKUBE_VERSION}" = "stable" ]; then
         MINIKUBE_VERSION="latest"
     else
-        find_version_from_git_tags MINIKUBE_VERSION https://github.com/kubernetes/minikube
+        find_version_from_git_tags MINIKUBE_VERSION "${MINIKUBE_REPO_URL}"
         if [ "${MINIKUBE_VERSION::1}" != "v" ]; then
             MINIKUBE_VERSION="v${MINIKUBE_VERSION}"
         fi
     fi
     # latest is also valid in the download URLs 
-    curl -sSL -o /usr/local/bin/minikube "https://storage.googleapis.com/minikube/releases/${MINIKUBE_VERSION}/minikube-linux-${architecture}"    
+    curl -sSL -o /usr/local/bin/minikube "${MINIKUBE_DOWNLOAD_BASE_URL}/${MINIKUBE_VERSION}/minikube-linux-${architecture}"    
     chmod 0755 /usr/local/bin/minikube
     if [ "$MINIKUBE_SHA256" = "automatic" ]; then
-        MINIKUBE_SHA256="$(curl -sSL "https://storage.googleapis.com/minikube/releases/${MINIKUBE_VERSION}/minikube-linux-${architecture}.sha256")"
+        MINIKUBE_SHA256="$(curl -sSL "${MINIKUBE_DOWNLOAD_BASE_URL}/${MINIKUBE_VERSION}/minikube-linux-${architecture}.sha256")"
     fi
     ([ "${MINIKUBE_SHA256}" = "dev-mode" ] || (echo "${MINIKUBE_SHA256} */usr/local/bin/minikube" | sha256sum -c -))
     if ! type minikube > /dev/null 2>&1; then

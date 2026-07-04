@@ -7,7 +7,11 @@
 # Docs: https://github.com/microsoft/vscode-dev-containers/blob/main/script-library/docs/desktop-lite.md
 # Maintainer: The VS Code and Codespaces Teams
 
-NOVNC_VERSION="${NOVNCVERSION:-"1.6.0"}" # TODO: Add in a 'latest' auto-detect and swap name to 'version'
+NOVNC_VERSION="${NOVNCVERSION:-"1.6.0"}"
+WEBSOCKETIFY_VERSION="${WEBSOCKETIFYVERSION:-"0.10.0"}"
+CASCADIA_CODE_URL="${CASCADIACODEURL:-"https://github.com/microsoft/cascadia-code/releases/download/v2008.25/CascadiaCode-2008.25.zip"}"
+NOVNC_REPO_URL="${NOVNCREPOURL:-"https://github.com/novnc/noVNC"}"
+WEBSOCKETIFY_REPO_URL="${WEBSOCKETIFYREPOURL:-"https://github.com/novnc/websockify"}"
 VNC_PASSWORD=${PASSWORD:-"vscode"}
 if [ "$VNC_PASSWORD" = "noPassword" ]; then
     unset VNC_PASSWORD
@@ -17,8 +21,6 @@ VNC_PORT="${VNCPORT:-5901}"
 
 INSTALL_NOVNC="${INSTALL_NOVNC:-"true"}"
 USERNAME="${USERNAME:-"${_REMOTE_USER:-"automatic"}"}"
-
-WEBSOCKETIFY_VERSION=0.10.0
 
 package_list="
     tigervnc-standalone-server \
@@ -228,7 +230,7 @@ fi
 
 # Install the Cascadia Code fonts - https://github.com/microsoft/cascadia-code
 if [ ! -d "/usr/share/fonts/truetype/cascadia" ]; then
-    curl -sSL https://github.com/microsoft/cascadia-code/releases/download/v2008.25/CascadiaCode-2008.25.zip -o /tmp/cascadia-fonts.zip
+    curl -sSL "${CASCADIA_CODE_URL}" -o /tmp/cascadia-fonts.zip
     unzip /tmp/cascadia-fonts.zip -d /tmp/cascadia-fonts
     mkdir -p /usr/share/fonts/truetype/cascadia
     mv /tmp/cascadia-fonts/ttf/* /usr/share/fonts/truetype/cascadia/
@@ -238,10 +240,10 @@ fi
 # Install noVNC
 if [ "${INSTALL_NOVNC}" = "true" ] && [ ! -d "/usr/local/novnc" ]; then
     mkdir -p /usr/local/novnc
-    curl -sSL https://github.com/novnc/noVNC/archive/v${NOVNC_VERSION}.zip -o /tmp/novnc-install.zip
+    curl -sSL "${NOVNC_REPO_URL}/archive/v${NOVNC_VERSION}.zip" -o /tmp/novnc-install.zip
     unzip /tmp/novnc-install.zip -d /usr/local/novnc
     cp /usr/local/novnc/noVNC-${NOVNC_VERSION}/vnc.html /usr/local/novnc/noVNC-${NOVNC_VERSION}/index.html
-    curl -sSL https://github.com/novnc/websockify/archive/v${WEBSOCKETIFY_VERSION}.zip -o /tmp/websockify-install.zip
+    curl -sSL "${WEBSOCKETIFY_REPO_URL}/archive/v${WEBSOCKETIFY_VERSION}.zip" -o /tmp/websockify-install.zip
     unzip /tmp/websockify-install.zip -d /usr/local/novnc
     ln -s /usr/local/novnc/websockify-${WEBSOCKETIFY_VERSION} /usr/local/novnc/noVNC-${NOVNC_VERSION}/utils/websockify
     rm -f /tmp/websockify-install.zip /tmp/novnc-install.zip

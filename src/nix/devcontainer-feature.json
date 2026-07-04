@@ -34,6 +34,16 @@
             "default": "",
             "description": "Optional URI to a Nix Flake to install in profile."
         },
+        "nixRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/NixOS/nix",
+            "description": "Repository URL used for Nix version discovery"
+        },
+        "nixInstallerBaseUrl": {
+            "type": "string",
+            "default": "https://releases.nixos.org/nix",
+            "description": "Base URL used to download the Nix installer"
+        },
         "extraNixConfig": {
             "type": "string",
             "default": "",

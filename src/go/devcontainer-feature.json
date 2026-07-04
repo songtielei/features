@@ -20,6 +20,26 @@
             "type": "string",
             "default": "latest",
             "description": "Version of golangci-lint to install"
+        },
+        "goGpgKeyUri": {
+            "type": "string",
+            "default": "https://dl.google.com/linux/linux_signing_key.pub",
+            "description": "Override the URL used to download the Go GPG signing key"
+        },
+        "goVersionRepositoryUri": {
+            "type": "string",
+            "default": "https://go.googlesource.com/go",
+            "description": "Override the Go source repository URL used for version discovery"
+        },
+        "goDownloadBaseUrl": {
+            "type": "string",
+            "default": "https://golang.org/dl",
+            "description": "Override the base URL used to download Go tarballs"
+        },
+        "golangciLintInstallerUri": {
+            "type": "string",
+            "default": "https://golangci-lint.run/install.sh",
+            "description": "Override the URL used to download the golangci-lint installer"
         }
     },
     "init": true,

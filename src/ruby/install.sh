@@ -24,6 +24,11 @@ DEFAULT_GEMS="rake"
 
 RVM_GPG_KEYS="409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB"
 
+# Configurable external URLs
+RVM_INSTALLER_URL="${RVMINSTALLERURL:-"https://get.rvm.io"}"
+RBENV_REPO_URL="${RBENVREPOURL:-"https://github.com/rbenv/rbenv.git"}"
+RUBY_BUILD_REPO_URL="${RUBYBUILDREPOURL:-"https://github.com/rbenv/ruby-build.git"}"
+
 set -e
 
 # Clean up
@@ -355,7 +360,7 @@ else
         groupadd -r rvm
     fi
     # Install rvm
-    curl -sSL https://get.rvm.io | bash -s stable --ignore-dotfiles ${RVM_INSTALL_ARGS} --with-default-gems="${DEFAULT_GEMS}" 2>&1 || install_previous_version
+    curl -sSL "${RVM_INSTALLER_URL}" | bash -s stable --ignore-dotfiles ${RVM_INSTALL_ARGS} --with-default-gems="${DEFAULT_GEMS}" 2>&1 || install_previous_version
     usermod -aG rvm ${USERNAME}
     source /usr/local/rvm/scripts/rvm
     rvm fix-permissions system
@@ -396,7 +401,7 @@ if [ "${SKIP_RBENV_RBUILD}" != "true" ]; then
             -c fsck.zeroPaddedFilemode=ignore \
             -c fetch.fsck.zeroPaddedFilemode=ignore \
             -c receive.fsck.zeroPaddedFilemode=ignore \
-            https://github.com/rbenv/rbenv.git /usr/local/share/rbenv
+            "${RBENV_REPO_URL}" /usr/local/share/rbenv
     fi
 
     if [[ ! -d "/usr/local/share/ruby-build" ]]; then
@@ -406,7 +411,7 @@ if [ "${SKIP_RBENV_RBUILD}" != "true" ]; then
             -c fsck.zeroPaddedFilemode=ignore \
             -c fetch.fsck.zeroPaddedFilemode=ignore \
             -c receive.fsck.zeroPaddedFilemode=ignore \
-            https://github.com/rbenv/ruby-build.git /usr/local/share/ruby-build
+            "${RUBY_BUILD_REPO_URL}" /usr/local/share/ruby-build
         mkdir -p /root/.rbenv/plugins
 
         ln -s /usr/local/share/ruby-build /root/.rbenv/plugins/ruby-build

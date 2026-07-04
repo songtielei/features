@@ -11,6 +11,8 @@ RUST_VERSION="${VERSION:-"latest"}"
 RUSTUP_PROFILE="${PROFILE:-"minimal"}"
 RUSTUP_TARGETS="${TARGETS:-""}"
 IFS=',' read -ra components <<< "${COMPONENTS:-rust-analyzer,rust-src,rustfmt,clippy}"
+RUSTUP_BASE_URL="${RUSTUPBASEURL:-"https://static.rust-lang.org/rustup/dist"}"
+RUST_REPO_URL="${RUSTREPOURL:-"https://github.com/rust-lang/rust"}"
 
 export CARGO_HOME="${CARGO_HOME:-"/usr/local/cargo"}"
 export RUSTUP_HOME="${RUSTUP_HOME:-"/usr/local/rustup"}"
@@ -372,15 +374,15 @@ else
         if [ $is_nightly = 0 ]; then
             check_nightly_version_formatting RUST_VERSION
         else
-            find_version_from_git_tags RUST_VERSION "https://github.com/rust-lang/rust" "tags/"
+            find_version_from_git_tags RUST_VERSION "${RUST_REPO_URL}" "tags/"
         fi
         default_toolchain_arg="--default-toolchain ${RUST_VERSION}"
     fi
     echo "Installing Rust..."
     # Download and verify rustup sha
     mkdir -p /tmp/rustup/target/${download_architecture}-unknown-linux-gnu/release/
-    curl -sSL --proto '=https' --tlsv1.2 "https://static.rust-lang.org/rustup/dist/${download_architecture}-unknown-linux-gnu/rustup-init" -o /tmp/rustup/target/${download_architecture}-unknown-linux-gnu/release/rustup-init
-    curl -sSL --proto '=https' --tlsv1.2 "https://static.rust-lang.org/rustup/dist/${download_architecture}-unknown-linux-gnu/rustup-init.sha256" -o /tmp/rustup/rustup-init.sha256
+    curl -sSL --proto '=https' --tlsv1.2 "${RUSTUP_BASE_URL}/${download_architecture}-unknown-linux-gnu/rustup-init" -o /tmp/rustup/target/${download_architecture}-unknown-linux-gnu/release/rustup-init
+    curl -sSL --proto '=https' --tlsv1.2 "${RUSTUP_BASE_URL}/${download_architecture}-unknown-linux-gnu/rustup-init.sha256" -o /tmp/rustup/rustup-init.sha256
     cd /tmp/rustup
     cp /tmp/rustup/target/${download_architecture}-unknown-linux-gnu/release/rustup-init  /tmp/rustup/rustup-init
     sha256sum -c rustup-init.sha256

@@ -13,6 +13,9 @@ USERNAME="${USERNAME:-"${_REMOTE_USER:-"automatic"}"}"
 UPDATE_RC="${UPDATE_RC:-"true"}"
 CONDA_DIR="${CONDA_DIR:-"/usr/local/conda"}"
 
+# Configurable external URL(s)
+ANACONDABASEURL="${ANACONDABASEURL:-"https://repo.anaconda.com/archive"}"
+
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
@@ -226,12 +229,12 @@ if ! conda --version &> /dev/null ; then
 
     if [ "${architecture}" = "x86_64" ]; then
         run_as_user "${USERNAME}" "export http_proxy=${http_proxy:-} && export https_proxy=${https_proxy:-} \
-            && wget -q https://repo.anaconda.com/archive/Anaconda3-${CONDA_VERSION}-Linux-x86_64.sh -O /tmp/anaconda-install.sh \
-            && /bin/bash /tmp/anaconda-install.sh -u -b -p ${CONDA_DIR}"
+            && wget -q \"\${ANACONDABASEURL:-https://repo.anaconda.com/archive}\"/Anaconda3-\${CONDA_VERSION}-Linux-x86_64.sh -O /tmp/anaconda-install.sh \
+            && /bin/bash /tmp/anaconda-install.sh -u -b -p \${CONDA_DIR}"
     elif [ "${architecture}" = "aarch64" ]; then
         run_as_user "${USERNAME}" "export http_proxy=${http_proxy:-} && export https_proxy=${https_proxy:-} \
-            && wget -q https://repo.anaconda.com/archive/Anaconda3-${CONDA_VERSION}-Linux-aarch64.sh -O /tmp/anaconda-install.sh \
-            && /bin/bash /tmp/anaconda-install.sh -u -b -p ${CONDA_DIR}"
+            && wget -q \"\${ANACONDABASEURL:-https://repo.anaconda.com/archive}\"/Anaconda3-\${CONDA_VERSION}-Linux-aarch64.sh -O /tmp/anaconda-install.sh \
+            && /bin/bash /tmp/anaconda-install.sh -u -b -p \${CONDA_DIR}"
     fi
     
     if [ "${VERSION}" = "latest" ] || [ "${VERSION}" = "lts" ]; then

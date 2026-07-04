@@ -42,6 +42,36 @@
             "default": true,
             "description": "Install Docker Buildx"
         },
+        "microsoftGpgKeysUrl": {
+          "type": "string",
+          "default": "https://packages.microsoft.com/keys/microsoft.asc",
+          "description": "URL to download Microsoft signing keys."
+        },
+        "microsoftGpgKeysRollingUrl": {
+          "type": "string",
+          "default": "https://packages.microsoft.com/keys/microsoft-rolling.asc",
+          "description": "URL to download Microsoft rolling signing keys."
+        },
+        "dockerGpgBaseUrl": {
+          "type": "string",
+          "default": "https://download.docker.com/linux",
+          "description": "Base URL for downloading Docker GPG keys."
+        },
+        "dockerRepoBaseUrl": {
+          "type": "string",
+          "default": "https://download.docker.com/linux",
+          "description": "Base URL for the Docker apt repository."
+        },
+        "dockerComposeRepoUrl": {
+          "type": "string",
+          "default": "https://github.com/docker/compose",
+          "description": "GitHub repository URL for Docker Compose releases."
+        },
+        "composeSwitchRepoUrl": {
+          "type": "string",
+          "default": "https://github.com/docker/compose-switch",
+          "description": "GitHub repository URL for Docker Compose Switch releases."
+        },
         "installDockerComposeSwitch": {
             "type": "boolean",
             "default": false,

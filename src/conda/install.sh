@@ -11,6 +11,11 @@ USERNAME="${USERNAME:-"${_REMOTE_USER:-"automatic"}"}"
 UPDATE_RC="true"
 CONDA_DIR="/opt/conda"
 
+# Configurable external URLs
+MINICONDAURL="${MINICONDAURL:-"https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-${MINICONDA_ARCH}.sh"}"
+CONDACHANNELMAIN="${CONDACHANNELMAIN:-"https://repo.anaconda.com/pkgs/main"}"
+CONDACHANNELR="${CONDACHANNELR:-"https://repo.anaconda.com/pkgs/r"}"
+
 set -eux
 export DEBIAN_FRONTEND=noninteractive
 
@@ -84,7 +89,7 @@ accept_anaconda_tos_if_needed() {
         return 0
     fi
 
-    for channel in "https://repo.anaconda.com/pkgs/main" "https://repo.anaconda.com/pkgs/r"; do
+    for channel in "${CONDACHANNELMAIN:-https://repo.anaconda.com/pkgs/main}" "${CONDACHANNELR:-https://repo.anaconda.com/pkgs/r}"; do
         echo "Accepting Conda Terms of Service for ${channel}..."
         # Accept as root (for install-time commands)
         "${CONDA_DIR}/bin/conda" tos accept --override-channels --channel "${channel}"
@@ -117,7 +122,7 @@ if ! conda --version &> /dev/null ; then
 
     # Download and run the official Miniconda installer
     MINICONDA_INSTALLER="$(mktemp -t miniconda_XXXXXX.sh)"
-    MINICONDA_URL="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-${MINICONDA_ARCH}.sh"
+    MINICONDA_URL="${MINICONDAURL:-https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-${MINICONDA_ARCH}.sh}"
 
     echo "Downloading Miniconda installer from ${MINICONDA_URL}..."
     if ! curl -fsSL --connect-timeout 10 --max-time 120 "${MINICONDA_URL}" -o "${MINICONDA_INSTALLER}"; then

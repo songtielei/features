@@ -62,6 +62,32 @@
       "default": "",
       "description": "Connect to GPG keyservers using a proxy for fetching source code signatures by configuring this option"
     }
+    ,
+    "pythonDownloadBaseUrl": {
+      "type": "string",
+      "default": "https://www.python.org/ftp/python",
+      "description": "Base URL used to download CPython release tarballs"
+    },
+    "pythonRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/python/cpython",
+      "description": "Repository URL used for CPython version discovery"
+    },
+    "opensslRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/openssl/openssl",
+      "description": "Repository URL used for OpenSSL version discovery and downloads"
+    },
+    "cosignRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/sigstore/cosign",
+      "description": "Repository URL used for cosign version discovery and downloads"
+    },
+    "keysOpenpgpUrl": {
+      "type": "string",
+      "default": "https://keys.openpgp.org",
+      "description": "Base URL for the keys.openpgp.org keyserver mirror"
+    }
   },
   "containerEnv": {
     "PYTHON_PATH": "/usr/local/python/current",

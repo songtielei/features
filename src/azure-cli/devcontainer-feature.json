@@ -36,6 +36,17 @@
       "description": "Install Azure CLI using Python instead of pipx",
       "default": false
     }
+      ,
+      "microsoftGpgKeysUri": {
+        "type": "string",
+        "default": "https://packages.microsoft.com/keys/microsoft.asc",
+        "description": "URL used to download Microsoft's GPG key"
+      },
+      "bicepDownloadBase": {
+        "type": "string",
+        "default": "https://github.com/Azure/bicep/releases",
+        "description": "Base URL used to download Bicep releases"
+      }
   },
   "customizations": {
     "vscode": {

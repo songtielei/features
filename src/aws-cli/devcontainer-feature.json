@@ -18,6 +18,17 @@
             "default": true,
             "description": "Suppress verbose output."
         }
+            ,
+            "awsCliBaseUrl": {
+                "type": "string",
+                "default": "https://awscli.amazonaws.com",
+                "description": "Base URL used to download the AWS CLI installer"
+            },
+            "awsCliCompleterBaseUrl": {
+                "type": "string",
+                "default": "https://raw.githubusercontent.com/aws/aws-cli/v2/bin",
+                "description": "Base URL used to fetch AWS CLI completer scripts"
+            }
     },
     "customizations": {
         "vscode": {

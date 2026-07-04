@@ -4,7 +4,7 @@
   "name": "Conda",
   "description": "A cross-platform, language-agnostic binary package manager",
   "documentationURL": "https://github.com/devcontainers/features/tree/main/src/conda",
-  "options": {
+    "options": {
     "version": {
       "type": "string",
       "proposals": [
@@ -19,6 +19,21 @@
       "type": "boolean",
       "default": false,
       "description": "Add conda-forge channel to the config?"
+    },
+    "condaChannelMain": {
+      "type": "string",
+      "default": "https://repo.anaconda.com/pkgs/main",
+      "description": "Primary Anaconda channel URL"
+    },
+    "condaChannelR": {
+      "type": "string",
+      "default": "https://repo.anaconda.com/pkgs/r",
+      "description": "R Anaconda channel URL"
+    },
+    "minicondaUrl": {
+      "type": "string",
+      "default": "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-${MINICONDA_ARCH}.sh",
+      "description": "Default Miniconda installer URL template"
     }
   },
   "containerEnv": {

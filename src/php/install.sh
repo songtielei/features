@@ -25,6 +25,14 @@ ADDITIONAL_VERSIONS="${ADDITIONALVERSIONS:-""}"
 
 export DEBIAN_FRONTEND=noninteractive
 
+# Configurable external URLs
+PHP_REPO_URL="${PHPREPOURL:-"https://github.com/php/php-src"}"
+PHP_DOWNLOAD_BASE_URL="${PHPDOWNLOADBASEURL:-"https://www.php.net/distributions"}"
+COMPOSER_INSTALLER_URL="${COMPOSERINSTALLERURL:-"https://getcomposer.org/installer"}"
+COMPOSER_SIG_URL="${COMPOSERSIGURL:-"https://composer.github.io/installer.sig"}"
+XDEBUG_BASE_URL="${XDEBUGBASEURL:-"https://xdebug.org/files"}"
+XDEBUG_REPO_URL="${XDEBUGREPOURL:-"https://github.com/xdebug/xdebug"}"
+
 if [ "$(id -u)" -ne 0 ]; then
     echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
     exit 1
@@ -163,8 +171,8 @@ find_prev_version_from_git_tags() {
 
 # Install PHP Composer
 addcomposer() {
-    "${PHP_SRC}" -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-    HASH="$(wget -q -O - https://composer.github.io/installer.sig)"
+    "${PHP_SRC}" -r "copy('${COMPOSER_INSTALLER_URL}', 'composer-setup.php');"
+    HASH="$(wget -q -O - "${COMPOSER_SIG_URL}")"
     "${PHP_SRC}" -r "if (hash_file('sha384', 'composer-setup.php') === '$HASH') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
     "${PHP_SRC}" composer-setup.php --install-dir="/usr/local/bin" --filename=composer
     "${PHP_SRC}" -r "unlink('composer-setup.php');"
@@ -175,13 +183,13 @@ addcomposer() {
 # the current PHP version (common around new PHP releases).
 install_xdebug_from_source() {
     XDEBUG_VERSION="latest"
-    find_version_from_git_tags XDEBUG_VERSION https://github.com/xdebug/xdebug "tags/"
+    find_version_from_git_tags XDEBUG_VERSION "${XDEBUG_REPO_URL}" "tags/"
 
     local xdebug_src_dir="/tmp/xdebug-src"
     rm -rf "${xdebug_src_dir}"
     mkdir -p "${xdebug_src_dir}"
 
-    wget -O /tmp/xdebug.tgz "https://xdebug.org/files/xdebug-${XDEBUG_VERSION}.tgz"
+    wget -O /tmp/xdebug.tgz "${XDEBUG_BASE_URL}/xdebug-${XDEBUG_VERSION}.tgz"
     tar -xzf /tmp/xdebug.tgz -C "${xdebug_src_dir}" --strip-components=1
 
     (
@@ -206,7 +214,7 @@ init_php_install() {
         groupadd -r php
     fi
     usermod -a -G php "${USERNAME}"
-    PHP_URL="https://www.php.net/distributions/php-${PHP_VERSION}.tar.gz"
+    PHP_URL="${PHP_DOWNLOAD_BASE_URL}/php-${PHP_VERSION}.tar.gz"
 
     PHP_INI_DIR="${PHP_INSTALL_DIR}/ini"
     CONF_DIR="${PHP_INI_DIR}/conf.d"
@@ -223,7 +231,7 @@ init_php_install() {
 install_previous_version() {
     PHP_VERSION=$1
     if [[ "$ORIGINAL_PHP_VERSION" == "latest" ]]; then
-        find_prev_version_from_git_tags PHP_VERSION https://github.com/php/php-src "tags/php-"
+        find_prev_version_from_git_tags PHP_VERSION "${PHP_REPO_URL}" "tags/php-"
         echo -e "\nAttempting to install previous version v${PHP_VERSION}"
         init_php_install
         wget -O php.tar.xz "$PHP_URL"

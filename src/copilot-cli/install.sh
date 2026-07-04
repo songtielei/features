@@ -8,6 +8,7 @@
 # Maintainer: The VS Code and Codespaces Teams
 
 CLI_VERSION=${VERSION:-"latest"}
+COPILOTCLI_REPO_URL=${COPILOTCLIGITHUBURL:-"https://github.com/github/copilot-cli"}
 
 set -e
 
@@ -69,11 +70,11 @@ install_using_github() {
 
     # Install latest
     if [ "${CLI_VERSION}" = "latest" ]; then
-        download_from_github "https://github.com/github/copilot-cli/releases/latest/download/${cli_filename}"
+        download_from_github "${COPILOTCLI_REPO_URL}/releases/latest/download/${cli_filename}"
     elif [ "${CLI_VERSION}" = "prerelease" ]; then
 
-        prerelease_version="$(resolve_prerelease_version "$(git ls-remote --tags https://github.com/github/copilot-cli)")"
-        download_from_github "https://github.com/github/copilot-cli/releases/download/${prerelease_version}/${cli_filename}"
+        prerelease_version="$(resolve_prerelease_version "$(git ls-remote --tags "${COPILOTCLI_REPO_URL}")")"
+        download_from_github "${COPILOTCLI_REPO_URL}/releases/download/${prerelease_version}/${cli_filename}"
         
     else
         # Install specific version
@@ -81,7 +82,7 @@ install_using_github() {
         if [[ ! "${CLI_VERSION}" =~ ^v[0-9] ]]; then
             CLI_VERSION="v${CLI_VERSION}"
         fi
-        download_from_github "https://github.com/github/copilot-cli/releases/download/${CLI_VERSION}/${cli_filename}"
+        download_from_github "${COPILOTCLI_REPO_URL}/releases/download/${CLI_VERSION}/${cli_filename}"
     fi
 }
 

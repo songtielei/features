@@ -576,7 +576,7 @@ if [ "${INSTALL_ZSH}" = "true" ]; then
                 -c fsck.zeroPaddedFilemode=ignore \
                 -c fetch.fsck.zeroPaddedFilemode=ignore \
                 -c receive.fsck.zeroPaddedFilemode=ignore \
-                "https://github.com/ohmyzsh/ohmyzsh" "${oh_my_install_dir}" 2>&1
+                "${OHMYZSHREPO:-https://github.com/ohmyzsh/ohmyzsh}" "${oh_my_install_dir}" 2>&1
 
             # Shrink git while still enabling updates
             cd "${oh_my_install_dir}"

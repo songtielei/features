@@ -17,7 +17,7 @@ AZ_EXTENSIONS=${EXTENSIONS}
 AZ_INSTALLBICEP=${INSTALLBICEP:-false}
 AZ_BICEPVERSION=${BICEPVERSION:-latest}
 INSTALL_USING_PYTHON=${INSTALLUSINGPYTHON:-false}
-MICROSOFT_GPG_KEYS_URI="https://packages.microsoft.com/keys/microsoft.asc"
+MICROSOFT_GPG_KEYS_URI="${MICROSOFTGPGKEYSURI:-https://packages.microsoft.com/keys/microsoft.asc}"
 AZCLI_ARCHIVE_ARCHITECTURES="amd64 arm64"
 AZCLI_ARCHIVE_VERSION_CODENAMES="stretch bookworm buster bullseye bionic focal jammy noble trixie resolute"
 
@@ -242,9 +242,9 @@ if [ "${AZ_INSTALLBICEP}" = "true" ]; then
     # Manually installing Bicep and moving to the appropriate directory where az expects it to be
     
     if [ "${AZ_BICEPVERSION}" = "latest" ]; then
-        bicep_download_path="https://github.com/Azure/bicep/releases/latest/download"
+        bicep_download_path="${BICEPDOWNLOADBASE:-https://github.com/Azure/bicep/releases}/latest/download"
     else
-        bicep_download_path="https://github.com/Azure/bicep/releases/download/${AZ_BICEPVERSION}"
+        bicep_download_path="${BICEPDOWNLOADBASE:-https://github.com/Azure/bicep/releases}/download/${AZ_BICEPVERSION}"
     fi
 
     if [ "${architecture}" = "arm64" ]; then

@@ -55,6 +55,26 @@
             "default": "",
             "description": "Connect to a keyserver using a proxy by configuring this option"
         },
+        "tflintGpgKeyUri": {
+            "type": "string",
+            "default": "https://raw.githubusercontent.com/terraform-linters/tflint/v0.46.1/8CE69160EB3F2FE9.key",
+            "description": "URL used to download the TFLint GPG key"
+        },
+        "terraformRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/hashicorp/terraform",
+            "description": "Repository URL used for Terraform version discovery"
+        },
+        "tflintRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/terraform-linters/tflint",
+            "description": "Repository URL used for TFLint version discovery"
+        },
+        "terragruntRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/gruntwork-io/terragrunt",
+            "description": "Repository URL used for Terragrunt version discovery"
+        },
         "customDownloadServer": {
             "type": "string",
             "default": "",

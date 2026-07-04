@@ -22,6 +22,21 @@
             "type": "string",
             "default": "",
             "description": "Comma-separated list of GitHub CLI extensions to install (e.g. 'dlvhdr/gh-dash,github/gh-copilot')."
+        },
+        "githubCliRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/cli/cli",
+            "description": "Repository URL used for GitHub CLI version discovery"
+        },
+        "githubCliReleaseBaseUrl": {
+            "type": "string",
+            "default": "https://github.com/cli/cli/releases/download",
+            "description": "Base URL used for GitHub CLI release downloads"
+        },
+        "githubCliAptRepoUrl": {
+            "type": "string",
+            "default": "https://cli.github.com/packages",
+            "description": "APT repository URL used for the GitHub CLI package feed"
         }
     },
     "customizations": {

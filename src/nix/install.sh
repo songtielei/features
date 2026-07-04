@@ -37,21 +37,24 @@ check_command xz xz-utils xz xz
 check_command git git git git
 check_command xargs findutils findutils findutils
 
+NIX_REPO_URL="${NIXREPOURL:-"https://github.com/NixOS/nix"}"
+NIX_INSTALLER_BASE_URL="${NIXINSTALLERBASEURL:-"https://releases.nixos.org/nix"}"
+
 # Determine version
-find_version_from_git_tags VERSION https://github.com/NixOS/nix "tags/"
+find_version_from_git_tags VERSION "${NIX_REPO_URL}" "tags/"
 
 # Download and verify install per https://nixos.org/download.html#nix-verify-installation
 tmpdir="$(mktemp -d)"
 echo "(*) Downloading Nix installer..."
 set +e
-curl -sSLf -o "${tmpdir}/install-nix" https://releases.nixos.org/nix/nix-${VERSION}/install
+curl -sSLf -o "${tmpdir}/install-nix" "${NIX_INSTALLER_BASE_URL}/nix-${VERSION}/install"
 exit_code=$?
 set -e
 if [ "$exit_code" != "0" ]; then
     # Handle situation where git tags are ahead of what was is available to actually download
     echo "(!) Nix version ${VERSION} failed to download. Attempting to fall back one version to retry..."
-    find_prev_version_from_git_tags VERSION https://github.com/NixOS/nix "tags/"
-    curl -sSLf -o "${tmpdir}/install-nix" https://releases.nixos.org/nix/nix-${VERSION}/install
+    find_prev_version_from_git_tags VERSION "${NIX_REPO_URL}" "tags/"
+    curl -sSLf -o "${tmpdir}/install-nix" "${NIX_INSTALLER_BASE_URL}/nix-${VERSION}/install"
 fi
 cd "${FEATURE_DIR}"
 

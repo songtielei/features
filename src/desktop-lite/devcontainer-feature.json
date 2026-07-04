@@ -13,6 +13,26 @@
             "default": "latest",
             "description": "Currently Unused!"
         },
+        "cascadiaCodeUrl": {
+            "type": "string",
+            "default": "https://github.com/microsoft/cascadia-code/releases/download/v2008.25/CascadiaCode-2008.25.zip",
+            "description": "Zip download URL for Cascadia Code fonts."
+        },
+        "noVncRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/novnc/noVNC",
+            "description": "GitHub repository URL used to download noVNC releases."
+        },
+        "websockifyRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/novnc/websockify",
+            "description": "GitHub repository URL used to download websockify releases."
+        },
+        "websockifyVersion": {
+            "type": "string",
+            "default": "0.10.0",
+            "description": "Version of websockify to download."
+        },
         "noVncVersion": {
             "type": "string",
             "proposals": [

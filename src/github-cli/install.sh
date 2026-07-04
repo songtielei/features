@@ -12,6 +12,9 @@ INSTALL_DIRECTLY_FROM_GITHUB_RELEASE=${INSTALLDIRECTLYFROMGITHUBRELEASE:-"true"}
 EXTENSIONS=${EXTENSIONS:-""}
 
 GITHUB_CLI_ARCHIVE_GPG_KEY=23F3D4EA75716059
+GITHUB_CLI_REPO_URL="${GITHUBCLIREPOURL:-"https://github.com/cli/cli"}"
+GITHUB_CLI_RELEASE_BASE_URL="${GITHUBCLIRELEASEBASEURL:-"https://github.com/cli/cli/releases/download"}"
+GITHUB_CLI_APT_REPO_URL="${GITHUBCLIAPTREPOURL:-"https://cli.github.com/packages"}"
 
 set -e
 
@@ -191,19 +194,19 @@ install_deb_using_github() {
     check_packages wget
     arch=$(dpkg --print-architecture)
 
-    find_version_from_git_tags CLI_VERSION https://github.com/cli/cli
+    find_version_from_git_tags CLI_VERSION "${GITHUB_CLI_REPO_URL}"
     cli_filename="gh_${CLI_VERSION}_linux_${arch}.deb"
 
     mkdir -p /tmp/ghcli
     pushd /tmp/ghcli
-    wget -q --show-progress --progress=dot:giga https://github.com/cli/cli/releases/download/v${CLI_VERSION}/${cli_filename}
+    wget -q --show-progress --progress=dot:giga "${GITHUB_CLI_RELEASE_BASE_URL}/v${CLI_VERSION}/${cli_filename}"
     exit_code=$?
     set -e
     if [ "$exit_code" != "0" ]; then
         # Handle situation where git tags are ahead of what was is available to actually download
         echo "(!) github-cli version ${CLI_VERSION} failed to download. Attempting to fall back one version to retry..."
-        find_prev_version_from_git_tags CLI_VERSION https://github.com/cli/cli
-        wget -q --show-progress --progress=dot:giga https://github.com/cli/cli/releases/download/v${CLI_VERSION}/${cli_filename}
+        find_prev_version_from_git_tags CLI_VERSION "${GITHUB_CLI_REPO_URL}"
+        wget -q --show-progress --progress=dot:giga "${GITHUB_CLI_RELEASE_BASE_URL}/v${CLI_VERSION}/${cli_filename}"
     fi
 
     dpkg -i /tmp/ghcli/${cli_filename}
@@ -221,7 +224,7 @@ fi
 
 # Soft version matching
 if [ "${CLI_VERSION}" != "latest" ] && [ "${CLI_VERSION}" != "lts" ] && [ "${CLI_VERSION}" != "stable" ]; then
-    find_version_from_git_tags CLI_VERSION "https://github.com/cli/cli"
+    find_version_from_git_tags CLI_VERSION "${GITHUB_CLI_REPO_URL}"
     version_suffix="=${CLI_VERSION}"
 else
     version_suffix=""
@@ -236,7 +239,7 @@ else
    # Import key safely (new method rather than deprecated apt-key approach) and install
     . /etc/os-release
     receive_gpg_keys GITHUB_CLI_ARCHIVE_GPG_KEY /usr/share/keyrings/githubcli-archive-keyring.gpg
-    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] ${GITHUB_CLI_APT_REPO_URL} stable main" > /etc/apt/sources.list.d/github-cli.list
     apt-get update
     apt-get -y install "gh${version_suffix}"
     rm -rf "/tmp/gh/gnupg"

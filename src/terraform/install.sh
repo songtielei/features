@@ -35,7 +35,7 @@ if [ -n "${CUSTOM_DOWNLOAD_SERVER}" ]; then
 fi
 
 TERRAFORM_GPG_KEY="72D7468F"
-TFLINT_GPG_KEY_URI="https://raw.githubusercontent.com/terraform-linters/tflint/v0.46.1/8CE69160EB3F2FE9.key"
+TFLINT_GPG_KEY_URI="${TFLINTGPGKEYURI:-"https://raw.githubusercontent.com/terraform-linters/tflint/v0.46.1/8CE69160EB3F2FE9.key"}"
 KEYSERVER_PROXY="${HTTPPROXY:-"${HTTP_PROXY:-""}"}"
 
 architecture="$(uname -m)"
@@ -376,9 +376,10 @@ if ! type git > /dev/null 2>&1; then
     check_packages git
 fi
 
-terraform_url='https://github.com/hashicorp/terraform'
-tflint_url='https://github.com/terraform-linters/tflint'
-terragrunt_url='https://github.com/gruntwork-io/terragrunt'
+# Repository URLs used for version discovery
+terraform_url='${TERRAFORMREPOURL:-https://github.com/hashicorp/terraform}'
+tflint_url='${TFLINTREPOURL:-https://github.com/terraform-linters/tflint}'
+terragrunt_url='${TERRAGRUNTREPOURL:-https://github.com/gruntwork-io/terragrunt}'
 # Verify requested version is available, convert latest
 find_version_from_git_tags TERRAFORM_VERSION "$terraform_url"
 find_version_from_git_tags TFLINT_VERSION "$tflint_url"

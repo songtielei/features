@@ -11,6 +11,8 @@ GIT_VERSION=${VERSION} # 'system' checks the base image first, else installs 'la
 USE_PPA_IF_AVAILABLE=${PPA}
 
 GIT_CORE_PPA_ARCHIVE_GPG_KEY=F911AB184317630C59970973E363C90F8F1B6217
+GIT_REPO_URL="${GITREPOURL:-"https://github.com/git/git"}"
+GIT_API_URL="${GIT_REPO_URL/https:\/\/github.com/https:\/\/api.github.com\/repos}/tags"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
@@ -291,7 +293,7 @@ if [ "$(echo "${GIT_VERSION}" | grep -o '\.' | wc -l)" != "2" ]; then
     response_output_file=$(mktemp)
     trap 'rm "$response_output_file"' EXIT
 
-    http_code=$(curl --silent --output $response_output_file --write-out "%{http_code}" -sSL -H "Accept: application/vnd.github.v3+json" "https://api.github.com/repos/git/git/tags")
+    http_code=$(curl --silent --output $response_output_file --write-out "%{http_code}" -sSL -H "Accept: application/vnd.github.v3+json" "${GIT_API_URL}")
     version_content=$(cat "$response_output_file")
     if [[ ${http_code} -lt 200 || ${http_code} -gt 299 ]] ; then
         echo "$version_content" >&2
@@ -312,7 +314,7 @@ if [ "$(echo "${GIT_VERSION}" | grep -o '\.' | wc -l)" != "2" ]; then
 fi
 
 echo "Downloading source for ${GIT_VERSION}..."
-curl -sL https://github.com/git/git/archive/v${GIT_VERSION}.tar.gz | tar -xzC /tmp 2>&1
+    curl -sL "${GIT_REPO_URL}/archive/v${GIT_VERSION}.tar.gz" | tar -xzC /tmp 2>&1
 echo "Building..."
 cd /tmp/git-${GIT_VERSION}
 git_options=("prefix=/usr/local")

@@ -101,7 +101,7 @@ install() {
             echo "AWS CLI does not support machine architecture '$architecture'. Please use an x86-64 or ARM64 machine."
             exit 1
     esac
-    local scriptUrl=https://awscli.amazonaws.com/awscli-exe-linux-${architectureStr}${versionStr}.zip
+    local scriptUrl="${AWSCLIBASEURL:-https://awscli.amazonaws.com}/awscli-exe-linux-${architectureStr}${versionStr}.zip"
     curl "${scriptUrl}" -o "${scriptZipFile}"
     curl "${scriptUrl}.sig" -o "${scriptSigFile}"
 

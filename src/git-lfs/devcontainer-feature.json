@@ -23,6 +23,21 @@
             "type": "boolean",
             "default": false,
             "description": "Installs 'git-lfs' from GitHub releases instead of package manager feeds"
+        },
+        "gitLfsRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/git-lfs/git-lfs",
+            "description": "Repository URL used for Git LFS version discovery"
+        },
+        "gitLfsReleaseBaseUrl": {
+            "type": "string",
+            "default": "https://github.com/git-lfs/git-lfs/releases/download",
+            "description": "Base URL used for Git LFS release downloads"
+        },
+        "gitLfsPackageRepoUrl": {
+            "type": "string",
+            "default": "https://packagecloud.io/github/git-lfs",
+            "description": "Package repository base URL used for Git LFS apt feeds"
         }
     },
     "customizations": {

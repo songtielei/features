@@ -21,6 +21,37 @@
             "default": true,
             "description": "Install PHP Composer?"
         }
+        ,
+        "phpRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/php/php-src",
+            "description": "Repository URL used for PHP version discovery"
+        },
+        "phpDownloadBaseUrl": {
+            "type": "string",
+            "default": "https://www.php.net/distributions",
+            "description": "Base URL used to download PHP source tarballs"
+        },
+        "composerInstallerUrl": {
+            "type": "string",
+            "default": "https://getcomposer.org/installer",
+            "description": "URL used to download the Composer installer"
+        },
+        "composerSigUrl": {
+            "type": "string",
+            "default": "https://composer.github.io/installer.sig",
+            "description": "URL used to fetch Composer installer's signature"
+        },
+        "xdebugBaseUrl": {
+            "type": "string",
+            "default": "https://xdebug.org/files",
+            "description": "Base URL for downloading Xdebug source tarballs"
+        },
+        "xdebugRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/xdebug/xdebug",
+            "description": "Repository URL used for Xdebug version discovery"
+        }
     },
     "customizations": {
         "vscode": {

@@ -16,6 +16,22 @@
             "default": "latest",
             "description": "Select or enter a Ruby version to install"
         }
+        ,
+        "rvmInstallerUrl": {
+            "type": "string",
+            "default": "https://get.rvm.io",
+            "description": "URL used to download the RVM installer script"
+        },
+        "rbenvRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/rbenv/rbenv.git",
+            "description": "Repository URL used to clone rbenv"
+        },
+        "rubyBuildRepoUrl": {
+            "type": "string",
+            "default": "https://github.com/rbenv/ruby-build.git",
+            "description": "Repository URL used to clone ruby-build"
+        }
     },
     "customizations": {
         "vscode": {

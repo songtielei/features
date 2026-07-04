@@ -16,7 +16,10 @@ POWERSHELL_VERSION=${VERSION:-"latest"}
 POWERSHELL_MODULES="${MODULES:-""}"
 POWERSHELL_PROFILE_URL="${POWERSHELLPROFILEURL}"
 
-MICROSOFT_GPG_KEYS_URI="https://packages.microsoft.com/keys/microsoft.asc"
+MICROSOFT_GPG_KEYS_URI="${MICROSOFTGPGKEYSURL:-"https://packages.microsoft.com/keys/microsoft.asc"}"
+MICROSOFT_REPO_CONFIG_BASE="${MICROSOFTREPOCONFIGBASE:-"https://packages.microsoft.com/config"}"
+POWERSHELL_REPO_URL="${POWERSHELLREPOURL:-"https://github.com/PowerShell/PowerShell"}"
+POWERSHELL_RELEASE_REDIRECT_URL="${POWERSHELLRELEASEREDIRECTURL:-"https://aka.ms/powershell-release?tag="}"
 #MICROSOFT_GPG_KEYS_URI=$(curl https://packages.microsoft.com/keys/microsoft.asc -o /usr/share/keyrings/microsoft-archive-keyring.gpg)
 POWERSHELL_ARCHIVE_ARCHITECTURES_UBUNTU="amd64"
 POWERSHELL_ARCHIVE_ARCHITECTURES_ALMALINUX="x86_64"
@@ -51,7 +54,7 @@ clean_cache() {
 # Function to resolve PowerShell version from Microsoft redirect URLs
 resolve_powershell_version() {
     local version_tag="$1"
-    local redirect_url="https://aka.ms/powershell-release?tag=${version_tag}"
+    local redirect_url="${POWERSHELL_RELEASE_REDIRECT_URL}${version_tag}"
     
     # Follow the redirect and extract the version from the final URL
     local resolved_url
@@ -83,14 +86,14 @@ install_powershell_dnf() {
     dnf install -y wget
 
     # Download Microsoft GPG key
-    curl https://packages.microsoft.com/keys/microsoft.asc -o /usr/share/keyrings/microsoft-archive-keyring.gpg
+    curl "${MICROSOFT_GPG_KEYS_URI}" -o /usr/share/keyrings/microsoft-archive-keyring.gpg
     ls -l /usr/share/keyrings/microsoft-archive-keyring.gpg
 
     # Install necessary dependencies
     dnf install -y krb5-libs libicu openssl-libs zlib
 
     # Add Microsoft PowerShell repository 
-        curl "https://packages.microsoft.com/config/rhel/9.0/prod.repo" > /etc/yum.repos.d/microsoft.repo
+        curl "${MICROSOFT_REPO_CONFIG_BASE}/rhel/9.0/prod.repo" > /etc/yum.repos.d/microsoft.repo
     
     # Install PowerShell
      dnf install --assumeyes powershell
@@ -385,7 +388,7 @@ install_using_github() {
     elif [ "${architecture}" = "aarch64" ]; then
         architecture="arm64"
     fi
-    pwsh_url="https://github.com/PowerShell/PowerShell"
+    pwsh_url="${POWERSHELL_REPO_URL}"
     # Check if we need to find a preview version or stable version
     if [[ "${POWERSHELL_VERSION}" == *"preview"* ]] || [ "${POWERSHELL_VERSION}" = "preview" ] || [[ "${POWERSHELL_VERSION}" == *"-rc."* ]]; then
         echo "Finding preview version..."

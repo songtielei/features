@@ -51,6 +51,56 @@
       "default": true,
       "description": "Install Docker Buildx"
     },
+    "microsoftGpgKeysUrl": {
+      "type": "string",
+      "default": "https://packages.microsoft.com/keys/microsoft.asc",
+      "description": "URL to download Microsoft signing keys."
+    },
+    "microsoftGpgKeysRollingUrl": {
+      "type": "string",
+      "default": "https://packages.microsoft.com/keys/microsoft-rolling.asc",
+      "description": "URL to download Microsoft rolling signing keys."
+    },
+    "microsoftCblMarinerRepoBaseUrl": {
+      "type": "string",
+      "default": "https://packages.microsoft.com/repos/microsoft-cbl-mariner-2.0-prod-base/",
+      "description": "Base URL for Microsoft CBL-Mariner package repository."
+    },
+    "dockerGpgUrl": {
+      "type": "string",
+      "default": "https://download.docker.com/linux/${ID}/gpg",
+      "description": "URL for Docker GPG key used by the Docker apt repository."
+    },
+    "dockerRepoBaseUrl": {
+      "type": "string",
+      "default": "https://download.docker.com/linux/${ID}",
+      "description": "Base URL for the Docker apt repository."
+    },
+    "dockerCentosGpgUrl": {
+      "type": "string",
+      "default": "https://download.docker.com/linux/centos/gpg",
+      "description": "URL for Docker GPG key used by the CentOS Docker repository."
+    },
+    "dockerCentosRepoBaseUrl": {
+      "type": "string",
+      "default": "https://download.docker.com/linux/centos",
+      "description": "Base URL for the CentOS Docker repository."
+    },
+    "dockerComposeRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/docker/compose",
+      "description": "GitHub repository URL for Docker Compose releases."
+    },
+    "composeSwitchRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/docker/compose-switch",
+      "description": "GitHub repository URL for Docker Compose Switch releases."
+    },
+    "dockerBuildxRepoUrl": {
+      "type": "string",
+      "default": "https://github.com/docker/buildx",
+      "description": "GitHub repository URL for Docker Buildx releases."
+    },
     "installDockerComposeSwitch": {
       "type": "boolean",
       "default": false,

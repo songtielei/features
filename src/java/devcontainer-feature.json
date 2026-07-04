@@ -87,6 +87,11 @@
       "default": false,
       "description": "Install Groovy, powerful, optionally typed and dynamic language with static-typing and static compilation capabilities"
     },
+    "sdkmanInstallerUrl": {
+      "type": "string",
+      "default": "https://get.sdkman.io?rcupdate=false",
+      "description": "URL used to download the SDKMAN installer script"
+    }
     "groovyVersion": {
       "type": "string",
       "proposals": [

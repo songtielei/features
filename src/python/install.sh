@@ -35,6 +35,13 @@ PYTHON_SOURCE_GPG_KEYS="64E628F8D684696D B26995E310250568 2D347EA6AA65421D FB992
 
 KEYSERVER_PROXY="${HTTPPROXY:-"${HTTP_PROXY:-""}"}"
 
+# Configurable URLs for external resources
+PYTHON_DOWNLOAD_BASE_URL="${PYTHONDOWNLOADBASEURL:-"https://www.python.org/ftp/python"}"
+PYTHON_REPO_URL="${PYTHONREPOURL:-"https://github.com/python/cpython"}"
+OPENSSL_REPO_URL="${OPENSSLREPOURL:-"https://github.com/openssl/openssl"}"
+COSIGN_REPO_URL="${COSIGNREPOURL:-"https://github.com/sigstore/cosign"}"
+KEYS_OPENPGP_URL="${KEYSOPENPGPURL:-"https://keys.openpgp.org"}"
+
 set -e
 
 if [ "$(id -u)" -ne 0 ]; then
@@ -159,7 +166,7 @@ get_gpg_key_servers() {
     declare -A keyservers_curl_map=(
         ["hkp://keyserver.ubuntu.com"]="http://keyserver.ubuntu.com:11371"
         ["hkp://keyserver.ubuntu.com:80"]="http://keyserver.ubuntu.com"
-        ["hkps://keys.openpgp.org"]="https://keys.openpgp.org"
+        ["hkps://keys.openpgp.org"]="${KEYS_OPENPGP_URL}"
         ["hkp://keyserver.pgp.com"]="http://keyserver.pgp.com:11371"
     )
 
@@ -461,9 +468,9 @@ install_openssl3() {
         cd /tmp/openssl3
         openssl3_version="3.0"
         # Find version using soft match
-        find_version_from_git_tags openssl3_version "https://github.com/openssl/openssl" "openssl-"
+        find_version_from_git_tags openssl3_version "${OPENSSL_REPO_URL}" "openssl-"
         local tgz_filename="openssl-${openssl3_version}.tar.gz"
-        local tgz_url="https://github.com/openssl/openssl/releases/download/openssl-${openssl3_version}/${tgz_filename}"
+        local tgz_url="${OPENSSL_REPO_URL}/releases/download/openssl-${openssl3_version}/${tgz_filename}"
         echo "Downloading ${tgz_filename}..."
         curl -sSL -o "/tmp/openssl3/${tgz_filename}" "${tgz_url}"
         tar xzf ${tgz_filename}
@@ -478,7 +485,7 @@ install_openssl3() {
 install_prev_vers_cpython() {
     VERSION=$1
     echo -e "\n(!) Failed to fetch the latest artifacts for cpython ${VERSION}..."
-    find_prev_version_from_git_tags VERSION https://github.com/python/cpython
+    find_prev_version_from_git_tags VERSION "${PYTHON_REPO_URL}"
     echo -e "\nAttempting to install ${VERSION}"
     install_cpython "${VERSION}"
 }
@@ -494,7 +501,7 @@ install_cpython() {
         mkdir -p /tmp/python-src ${INSTALL_PATH}
         cd /tmp/python-src
         cpython_tgz_filename="Python-${VERSION}.tgz"
-        cpython_tgz_url="https://www.python.org/ftp/python/${VERSION}/${cpython_tgz_filename}"
+        cpython_tgz_url="${PYTHON_DOWNLOAD_BASE_URL}/${VERSION}/${cpython_tgz_filename}"
         echo "Downloading ${cpython_tgz_filename}..."
         curl -sSL -o "/tmp/python-src/${cpython_tgz_filename}" "${cpython_tgz_url}"
     fi
@@ -516,7 +523,7 @@ get_architecture() {
 install_cosign() {
 
     COSIGN_VERSION="latest"
-    local cosign_url='https://github.com/sigstore/cosign'
+    local cosign_url='${COSIGN_REPO_URL}'
     local architecture=$(get_architecture)
 
     find_version_from_git_tags COSIGN_VERSION "${cosign_url}"
@@ -525,7 +532,7 @@ install_cosign() {
     local version_for_url="${COSIGN_VERSION#v}"
 
     local cosign_filename="/tmp/cosign_${version_for_url}_${architecture}.deb"
-    local cosign_url="https://github.com/sigstore/cosign/releases/download/v${version_for_url}/cosign_${version_for_url}_${architecture}.deb"
+    local cosign_url="${COSIGN_REPO_URL}/releases/download/v${version_for_url}/cosign_${version_for_url}_${architecture}.deb"
     
     echo "Downloading cosign from: ${cosign_url}"
     
@@ -534,12 +541,12 @@ install_cosign() {
     else
         echo -e "\n(!) Failed to fetch cosign v${COSIGN_VERSION}..."
         # Try previous version
-        find_prev_version_from_git_tags COSIGN_VERSION "https://github.com/sigstore/cosign"
+        find_prev_version_from_git_tags COSIGN_VERSION "${COSIGN_REPO_URL}"
         echo -e "\nAttempting to install previous cosign ${COSIGN_VERSION} version as fallback mechanism"
         
         version_for_url="${COSIGN_VERSION#v}"
         cosign_filename="/tmp/cosign_${version_for_url}_${architecture}.deb"
-        cosign_url="https://github.com/sigstore/cosign/releases/download/v${version_for_url}/cosign_${version_for_url}_${architecture}.deb"
+        cosign_url="${COSIGN_REPO_URL}/releases/download/v${version_for_url}/cosign_${version_for_url}_${architecture}.deb"
         
         if ! curl -L -f --fail-with-body "${cosign_url}" -o "$cosign_filename" 2>/dev/null; then
             echo "(!) Failed to download cosign v${COSIGN_VERSION} as fallback"

@@ -13,8 +13,8 @@ COMPLETER_SCRIPTS=$(dirname "${BASH_SOURCE[0]}")
 BASH_COMPLETER_SCRIPT="$COMPLETER_SCRIPTS/vendor/aws_bash_completer"
 ZSH_COMPLETER_SCRIPT="$COMPLETER_SCRIPTS/vendor/aws_zsh_completer.sh"
 
-wget https://raw.githubusercontent.com/aws/aws-cli/v2/bin/aws_bash_completer -O "$BASH_COMPLETER_SCRIPT"
+wget "${AWSCLICOMPLETERBASEURL:-https://raw.githubusercontent.com/aws/aws-cli/v2/bin}"/aws_bash_completer -O "$BASH_COMPLETER_SCRIPT"
 chmod +x "$BASH_COMPLETER_SCRIPT"
 
-wget https://raw.githubusercontent.com/aws/aws-cli/v2/bin/aws_zsh_completer.sh -O "$ZSH_COMPLETER_SCRIPT"
+wget "${AWSCLICOMPLETERBASEURL:-https://raw.githubusercontent.com/aws/aws-cli/v2/bin}"/aws_zsh_completer.sh -O "$ZSH_COMPLETER_SCRIPT"
 chmod +x "$ZSH_COMPLETER_SCRIPT"

@@ -11,7 +11,10 @@ GIT_LFS_VERSION=${VERSION:-"latest"}
 AUTO_PULL=${AUTOPULL:="true"}
 INSTALL_WITH_GITHUB=${INSTALLDIRECTLYFROMGITHUBRELEASE:="false"}
 
-GIT_LFS_ARCHIVE_GPG_KEY_URI="https://packagecloud.io/github/git-lfs/gpgkey"
+GIT_LFS_REPO_URL="${GITLFSREPOURL:-"https://github.com/git-lfs/git-lfs"}"
+GIT_LFS_RELEASE_BASE_URL="${GITLFSRELEASEBASEURL:-"https://github.com/git-lfs/git-lfs/releases/download"}"
+GIT_LFS_PACKAGE_REPO_URL="${GITLFSPACKAGEREPOURL:-"https://packagecloud.io/github/git-lfs"}"
+GIT_LFS_ARCHIVE_GPG_KEY_URI="${GIT_LFS_PACKAGE_REPO_URL}/gpgkey"
 GIT_LFS_ARCHIVE_ARCHITECTURES="amd64 arm64"
 GIT_LFS_ARCHIVE_VERSION_CODENAMES="stretch buster bullseye bionic focal jammy"
 GIT_LFS_CHECKSUM_GPG_KEYS="0x88ace9b29196305ba9947552f1ba225c0223b187 0x86cd3297749375bcf8206715f54fe648088335a9 0xaa3b3450295830d2de6db90caba67be5a5795889"
@@ -150,14 +153,14 @@ check_packages() {
 install_using_apt() {
     # Soft version matching
     if [ "${GIT_LFS_VERSION}" != "latest" ] && [ "${GIT_LFS_VERSION}" != "lts" ] && [ "${GIT_LFS_VERSION}" != "stable" ]; then
-        find_version_from_git_tags GIT_LFS_VERSION "https://github.com/git-lfs/git-lfs"
+        find_version_from_git_tags GIT_LFS_VERSION "${GIT_LFS_REPO_URL}"
         version_suffix="=${GIT_LFS_VERSION}"
     else
         version_suffix=""
     fi
     # Install
     curl -sSL "${GIT_LFS_ARCHIVE_GPG_KEY_URI}" | gpg --dearmor > /usr/share/keyrings/gitlfs-archive-keyring.gpg
-    echo -e "deb [arch=${architecture} signed-by=/usr/share/keyrings/gitlfs-archive-keyring.gpg] https://packagecloud.io/github/git-lfs/${ID} ${VERSION_CODENAME} main\ndeb-src [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gitlfs-archive-keyring.gpg] https://packagecloud.io/github/git-lfs/${ID} ${VERSION_CODENAME} main" > /etc/apt/sources.list.d/git-lfs.list
+    echo -e "deb [arch=${architecture} signed-by=/usr/share/keyrings/gitlfs-archive-keyring.gpg] ${GIT_LFS_PACKAGE_REPO_URL}/${ID} ${VERSION_CODENAME} main\ndeb-src [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gitlfs-archive-keyring.gpg] ${GIT_LFS_PACKAGE_REPO_URL}/${ID} ${VERSION_CODENAME} main" > /etc/apt/sources.list.d/git-lfs.list
 
     if ! (apt-get update && apt-get install -yq git-lfs${version_suffix}); then
         rm -f /etc/apt/sources.list.d/git-lfs.list
@@ -177,7 +180,7 @@ get_previous_version() {
 install_from_release() {
     git_lfs_filename="git-lfs-linux-${architecture}-v${GIT_LFS_VERSION}.tar.gz"
     echo "Looking for release artfact: ${git_lfs_filename}"
-    curl -sSL -o "${git_lfs_filename}" "https://github.com/git-lfs/git-lfs/releases/download/v${GIT_LFS_VERSION}/${git_lfs_filename}"
+    curl -sSL -o "${git_lfs_filename}" "${GIT_LFS_RELEASE_BASE_URL}/v${GIT_LFS_VERSION}/${git_lfs_filename}"
 }
 
 install_using_github() {
@@ -197,7 +200,7 @@ install_using_github() {
     fi
 
     # Verify file
-    curl -sSL -o "sha256sums.asc" "https://github.com/git-lfs/git-lfs/releases/download/v${GIT_LFS_VERSION}/sha256sums.asc"
+    curl -sSL -o "sha256sums.asc" "${GIT_LFS_RELEASE_BASE_URL}/v${GIT_LFS_VERSION}/sha256sums.asc"
     receive_gpg_keys GIT_LFS_CHECKSUM_GPG_KEYS
     gpg -q --decrypt "sha256sums.asc" > sha256sums
     sha256sum --ignore-missing -c "sha256sums"

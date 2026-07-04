@@ -42,6 +42,11 @@
             "default": "automatic",
             "description": "Enter name of a non-root user to configure or none to skip"
         },
+            "ohMyZshRepo": {
+                "type": "string",
+                "default": "https://github.com/ohmyzsh/ohmyzsh",
+                "description": "URL used to clone Oh My Zsh repository"
+            },
         "userUid": {
             "type": "string",
             "proposals": [
