@@ -301,7 +301,7 @@ elif [ "${NODE_VERSION}" = "latest" ]; then
     export NODE_VERSION="node"
 fi
 
-find_version_from_git_tags NVM_VERSION "https://github.com/nvm-sh/nvm"
+find_version_from_git_tags NVM_VERSION "${NVM_REPO_URL}"
 
 # Install snipppet that we will run as the user
 nvm_install_snippet="$(cat << EOF

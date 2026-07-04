@@ -1,6 +1,6 @@
 {
     "id": "node",
-    "version": "2.0.0",
+    "version": "2.0.3",
     "name": "Node.js (via nvm), yarn and pnpm.",
     "documentationURL": "https://github.com/devcontainers/features/tree/main/src/node",
     "description": "Installs Node.js, nvm, yarn, pnpm, and needed dependencies.",
@@ -59,10 +59,10 @@
         "nvmVersion": {
             "type": "string",
             "proposals": [
-                "latest",
+                "0.40.5",
                 "0.39"
             ],
-            "default": "latest",
+            "default": "0.40.5",
             "description": "Version of NVM to install."
         },
         "installYarnUsingApt": {
@@ -73,7 +73,7 @@
         ,
         "nvmRepoUrl": {
             "type": "string",
-            "default": "https://github.com/nvm-sh/nvm",
+            "default": "https://gitee.com/songtielei/nvm",
             "description": "GitHub repository URL for NVM (used to fetch the install script)."
         },
         "yarnAptRepoUrl": {
