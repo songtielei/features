@@ -309,9 +309,9 @@ set -e
 umask 0002
 # Do not update profile - we'll do this manually
 export PROFILE=/dev/null
-curl -so- "${NVM_REPO_URL}/raw/v${NVM_VERSION}/install.sh" | bash ||  {
+curl -soL- "${NVM_REPO_URL}/raw/v${NVM_VERSION}/install.sh" | bash ||  {
     PREV_NVM_VERSION=$(curl -s https://api.github.com/repos/nvm-sh/nvm/releases/latest | grep '"tag_name"' | sed -E 's/.*"([^"]+)".*/\1/')
-    curl -so- "${NVM_REPO_URL}/raw/\${PREV_NVM_VERSION}/install.sh" | bash
+    curl -soL- "${NVM_REPO_URL}/raw/\${PREV_NVM_VERSION}/install.sh" | bash
     NVM_VERSION="\${PREV_NVM_VERSION}"
 }
 [ -s "${NVM_DIR}/nvm.sh" ] && source "${NVM_DIR}/nvm.sh"
