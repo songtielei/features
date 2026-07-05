@@ -44,6 +44,11 @@ KEYS_OPENPGP_URL="${KEYSOPENPGPURL:-"https://keys.openpgp.org"}"
 
 set -e
 
+# Use Tsinghua PyPI mirror by default to speed up installs in CN networks.
+# Can be overridden by setting PIP_INDEX_URL/PIP_TRUSTED_HOST externally.
+export PIP_INDEX_URL="${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
+export PIP_TRUSTED_HOST="${PIP_TRUSTED_HOST:-pypi.tuna.tsinghua.edu.cn}"
+
 if [ "$(id -u)" -ne 0 ]; then
     echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
     exit 1
