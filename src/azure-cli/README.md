@@ -7,7 +7,7 @@ Installs the Azure CLI along with needed dependencies. Useful for base Dockerfil
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/azure-cli:1": {}
+    "ghcr.io/songtielei/features/azure-cli:1": {}
 }
 ```
 
@@ -20,6 +20,8 @@ Installs the Azure CLI along with needed dependencies. Useful for base Dockerfil
 | installBicep | Optionally install Azure Bicep | boolean | false |
 | bicepVersion | Select or enter a Bicep version. ('latest' or a specic version such as 'v0.31.92') | string | latest |
 | installUsingPython | Install Azure CLI using Python instead of pipx | boolean | false |
+| microsoftGpgKeysUri | URL used to download Microsoft's GPG key | string | https://packages.microsoft.com/keys/microsoft.asc |
+| bicepDownloadBase | Base URL used to download Bicep releases | string | https://github.com/Azure/bicep/releases |
 
 ## Customizations
 
@@ -38,4 +40,4 @@ This Feature should work on recent versions of Debian/Ubuntu-based distributions
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/azure-cli/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/azure-cli/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

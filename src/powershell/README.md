@@ -7,7 +7,7 @@ Installs PowerShell along with needed dependencies. Useful for base Dockerfiles 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/powershell:2": {}
+    "ghcr.io/songtielei/features/powershell:2": {}
 }
 ```
 
@@ -16,8 +16,12 @@ Installs PowerShell along with needed dependencies. Useful for base Dockerfiles 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
 | version | Select or enter a version of PowerShell. | string | latest |
-| modules | Optional comma separated list of PowerShell modules to install. If you need to install a specific version of a module, use '==' to specify the version (e.g. 'az.resources==2.5.0') | string | - |
+| modules | Optional comma separated list of PowerShell modules to install. If you need to install a specific version of a module, use '==' to specify the version (e.g. 'az.resources==2.5.0'). | string | - |
 | powershellProfileURL | Optional (publicly accessible) URL to download PowerShell profile. | string | - |
+| microsoftGpgKeysUrl | URL to download Microsoft's GPG signing key | string | https://packages.microsoft.com/keys/microsoft.asc |
+| microsoftRepoConfigBase | Base URL used to create Microsoft package repository config files | string | https://packages.microsoft.com/config |
+| powershellRepoUrl | GitHub repository URL for PowerShell releases | string | https://github.com/PowerShell/PowerShell |
+| powershellReleaseRedirectUrl | Redirect URL used to resolve PowerShell release tags | string | https://aka.ms/powershell-release?tag= |
 
 ## Customizations
 
@@ -36,4 +40,4 @@ This Feature should work on recent versions of Debian/Ubuntu-based distributions
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/powershell/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/powershell/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

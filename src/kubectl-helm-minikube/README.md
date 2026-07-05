@@ -7,7 +7,7 @@ Installs latest version of kubectl, Helm, and optionally minikube. Auto-detects 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {}
+    "ghcr.io/songtielei/features/kubectl-helm-minikube:1": {}
 }
 ```
 
@@ -18,6 +18,14 @@ Installs latest version of kubectl, Helm, and optionally minikube. Auto-detects 
 | version | Select or enter a Kubernetes version to install | string | latest |
 | helm | Select or enter a Helm version to install | string | latest |
 | minikube | Select or enter a Minikube version to install | string | latest |
+| kubectlFallbackVersion | Fallback kubectl version to use when the latest stable version cannot be fetched | string | v1.35.1 |
+| kubectlRepoUrl | Repository URL used for kubectl version discovery | string | https://github.com/kubernetes/kubernetes |
+| kubectlDownloadBaseUrl | Base URL used to download kubectl binaries | string | https://dl.k8s.io/release |
+| helmRepoUrl | Repository URL used for Helm version discovery | string | https://github.com/helm/helm |
+| helmDownloadBaseUrl | Base URL used to download Helm archives | string | https://get.helm.sh |
+| helmGpgKeysUrl | URL used to download Helm signing keys | string | https://raw.githubusercontent.com/helm/helm/main/KEYS |
+| minikubeRepoUrl | Repository URL used for Minikube version discovery | string | https://github.com/kubernetes/minikube |
+| minikubeDownloadBaseUrl | Base URL used to download Minikube binaries | string | https://storage.googleapis.com/minikube/releases |
 
 ## Ingress and port forwarding
 
@@ -42,4 +50,4 @@ This Feature should work on recent versions of Debian/Ubuntu-based distributions
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/kubectl-helm-minikube/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/kubectl-helm-minikube/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

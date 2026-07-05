@@ -7,7 +7,7 @@ Installs the provided version of Python, as well as PIPX, and other common Pytho
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/python:1": {}
+    "ghcr.io/songtielei/features/python:1": {}
 }
 ```
 
@@ -24,6 +24,11 @@ Installs the provided version of Python, as well as PIPX, and other common Pytho
 | installJupyterlab | Install JupyterLab, a web-based interactive development environment for notebooks | boolean | false |
 | configureJupyterlabAllowOrigin | Configure JupyterLab to accept HTTP requests from the specified origin | string | - |
 | httpProxy | Connect to GPG keyservers using a proxy for fetching source code signatures by configuring this option | string | - |
+| pythonDownloadBaseUrl | Base URL used to download CPython release tarballs | string | https://www.python.org/ftp/python |
+| pythonRepoUrl | Repository URL used for CPython version discovery | string | https://github.com/python/cpython |
+| opensslRepoUrl | Repository URL used for OpenSSL version discovery and downloads | string | https://github.com/openssl/openssl |
+| cosignRepoUrl | Repository URL used for cosign version discovery and downloads | string | https://github.com/sigstore/cosign |
+| keysOpenpgpUrl | Base URL for the keys.openpgp.org keyserver mirror | string | https://keys.openpgp.org |
 
 ## Customizations
 
@@ -44,4 +49,4 @@ This Feature should work on recent versions of Debian/Ubuntu, RedHat Enterprise 
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/python/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/python/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

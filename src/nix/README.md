@@ -7,7 +7,7 @@ Installs the Nix package manager and optionally a set of packages.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/nix:1": {}
+    "ghcr.io/songtielei/features/nix:1": {}
 }
 ```
 
@@ -20,6 +20,8 @@ Installs the Nix package manager and optionally a set of packages.
 | packages | Optional comma separated list of Nix packages to install in profile. | string | - |
 | useAttributePath | Enable this option to use exact attribute path of the package in the Nixpkgs repository, aligning with the nix-env -iA command. | boolean | false |
 | flakeUri | Optional URI to a Nix Flake to install in profile. | string | - |
+| nixRepoUrl | Repository URL used for Nix version discovery | string | https://github.com/NixOS/nix |
+| nixInstallerBaseUrl | Base URL used to download the Nix installer | string | https://releases.nixos.org/nix |
 | extraNixConfig | Optional comma separated list of extra lines to add to /etc/nix/nix.conf. | string | - |
 
 ## OS Support
@@ -61,4 +63,4 @@ This Feature should work on recent versions of Debian/Ubuntu-based distributions
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/nix/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/nix/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

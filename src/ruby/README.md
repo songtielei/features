@@ -7,7 +7,7 @@ Installs Ruby, rvm, rbenv, common Ruby utilities, and needed dependencies.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/ruby:1": {}
+    "ghcr.io/songtielei/features/ruby:1": {}
 }
 ```
 
@@ -16,6 +16,9 @@ Installs Ruby, rvm, rbenv, common Ruby utilities, and needed dependencies.
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
 | version | Select or enter a Ruby version to install | string | latest |
+| rvmInstallerUrl | URL used to download the RVM installer script | string | https://get.rvm.io |
+| rbenvRepoUrl | Repository URL used to clone rbenv | string | https://github.com/rbenv/rbenv.git |
+| rubyBuildRepoUrl | Repository URL used to clone ruby-build | string | https://github.com/rbenv/ruby-build.git |
 
 ## Customizations
 
@@ -34,4 +37,4 @@ This Feature should work on recent versions of Debian/Ubuntu-based distributions
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/ruby/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/ruby/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

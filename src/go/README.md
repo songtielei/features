@@ -7,7 +7,7 @@ Installs Go and common Go utilities. Auto-detects latest version and installs ne
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/go:1": {}
+    "ghcr.io/songtielei/features/go:1": {}
 }
 ```
 
@@ -17,6 +17,10 @@ Installs Go and common Go utilities. Auto-detects latest version and installs ne
 |-----|-----|-----|-----|
 | version | Select or enter a Go version to install | string | latest |
 | golangciLintVersion | Version of golangci-lint to install | string | latest |
+| goGpgKeyUri | Override the URL used to download the Go GPG signing key | string | https://dl.google.com/linux/linux_signing_key.pub |
+| goVersionRepositoryUri | Override the Go source repository URL used for version discovery | string | https://go.googlesource.com/go |
+| goDownloadBaseUrl | Override the base URL used to download Go tarballs | string | https://golang.org/dl |
+| golangciLintInstallerUri | Override the URL used to download the golangci-lint installer | string | https://golangci-lint.run/install.sh |
 
 ## Customizations
 
@@ -35,4 +39,4 @@ This Feature should work on recent versions of Debian/Ubuntu, RedHat Enterprise 
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/go/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/go/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

@@ -1,5 +1,5 @@
 
-# Node.js (via nvm), yarn and pnpm (node)
+# Node.js (via nvm), yarn and pnpm. (node)
 
 Installs Node.js, nvm, yarn, pnpm, and needed dependencies.
 
@@ -7,16 +7,7 @@ Installs Node.js, nvm, yarn, pnpm, and needed dependencies.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/node:2": {}
-}
-```
-
-```json
-"features": {
-    "ghcr.io/devcontainers/features/node:2": {
-        "version": "20",
-        "npmVersion": "10.8.0"
-    }
+    "ghcr.io/songtielei/features/node:2": {}
 }
 ```
 
@@ -29,8 +20,11 @@ Installs Node.js, nvm, yarn, pnpm, and needed dependencies.
 | nvmInstallPath | The path where NVM will be installed. | string | /usr/local/share/nvm |
 | npmVersion | Select or enter a specific NPM version to install globally. Use 'latest' for the latest version, 'none' to skip npm version update, or specify a version like '10.9.0'. | string | none |
 | pnpmVersion | Select or enter the PNPM version to install | string | latest |
-| nvmVersion | Version of NVM to install. | string | latest |
+| nvmVersion | Version of NVM to install. | string | 0.40.5 |
 | installYarnUsingApt | On Debian and Ubuntu systems, you have the option to install Yarn globally via APT. If you choose not to use this option, Yarn will be set up using Corepack instead. This choice is specific to Debian and Ubuntu; for other Linux distributions, Yarn is always installed using Corepack, with a fallback to installation via NPM if an error occurs. | boolean | false |
+| nvmRepoUrl | GitHub repository URL for NVM (used to fetch the install script). | string | https://gitee.com/songtielei/nvm |
+| yarnAptRepoUrl | Apt repository base URL for Yarn (used when installing via APT). | string | https://dl.yarnpkg.com/debian |
+| yarnAptPubkeyUrl | URL to the Yarn APT pubkey used to verify packages. | string | https://dl.yarnpkg.com/debian/pubkey.gpg |
 
 ## Customizations
 
@@ -69,4 +63,4 @@ Debian/Ubuntu, RedHat Enterprise Linux, Fedora, Alma, and Rocky Linux distributi
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/node/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/node/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

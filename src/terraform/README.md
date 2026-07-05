@@ -7,7 +7,7 @@ Installs the Terraform CLI and optionally TFLint and Terragrunt. Auto-detects la
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/terraform:1": {}
+    "ghcr.io/songtielei/features/terraform:1": {}
 }
 ```
 
@@ -22,6 +22,10 @@ Installs the Terraform CLI and optionally TFLint and Terragrunt. Auto-detects la
 | installTFsec | Install tfsec, a tool to spot potential misconfigurations for your terraform code | boolean | false |
 | installTerraformDocs | Install terraform-docs, a utility to generate documentation from Terraform modules | boolean | false |
 | httpProxy | Connect to a keyserver using a proxy by configuring this option | string | - |
+| tflintGpgKeyUri | URL used to download the TFLint GPG key | string | https://raw.githubusercontent.com/terraform-linters/tflint/v0.46.1/8CE69160EB3F2FE9.key |
+| terraformRepoUrl | Repository URL used for Terraform version discovery | string | https://github.com/hashicorp/terraform |
+| tflintRepoUrl | Repository URL used for TFLint version discovery | string | https://github.com/terraform-linters/tflint |
+| terragruntRepoUrl | Repository URL used for Terragrunt version discovery | string | https://github.com/gruntwork-io/terragrunt |
 | customDownloadServer | Custom server URL for downloading Terraform and Sentinel packages, including protocol (e.g., https://releases.hashicorp.com). If not provided, the default HashiCorp download server (https://releases.hashicorp.com) will be used. | string | - |
 
 ## Customizations
@@ -76,4 +80,4 @@ This Feature should work on recent versions of Debian/Ubuntu-based distributions
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/terraform/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/terraform/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

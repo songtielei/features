@@ -7,7 +7,7 @@ Installs Java, SDKMAN! (if not installed), and needed dependencies.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/java:1": {}
+    "ghcr.io/songtielei/features/java:1": {}
 }
 ```
 
@@ -25,6 +25,7 @@ Installs Java, SDKMAN! (if not installed), and needed dependencies.
 | installAnt | Install Ant, a software tool for automating software build processes | boolean | false |
 | antVersion | Select or enter an Ant version | string | latest |
 | installGroovy | Install Groovy, powerful, optionally typed and dynamic language with static-typing and static compilation capabilities | boolean | false |
+| sdkmanInstallerUrl | URL used to download the SDKMAN installer script | string | https://get.sdkman.io?rcupdate=false |
 | groovyVersion | Select or enter a Groovy version | string | latest |
 
 ## Customizations
@@ -47,4 +48,4 @@ Debian/Ubuntu, RedHat Enterprise Linux, Fedora, Alma, and RockyLinux distributio
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/java/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/java/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

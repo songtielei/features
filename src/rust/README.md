@@ -7,7 +7,7 @@ Installs Rust, common Rust utilities, and their required dependencies
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/rust:1": {}
+    "ghcr.io/songtielei/features/rust:1": {}
 }
 ```
 
@@ -19,6 +19,8 @@ Installs Rust, common Rust utilities, and their required dependencies
 | profile | Select a rustup install profile. | string | minimal |
 | targets | Optional comma separated list of additional Rust targets to install. | string | - |
 | components | Optional, comma separated list of Rust components to be installed | string | rust-analyzer,rust-src,rustfmt,clippy |
+| rustupBaseUrl | Base URL for rustup distribution downloads | string | https://static.rust-lang.org/rustup/dist |
+| rustRepoUrl | Repository URL used for Rust version discovery | string | https://github.com/rust-lang/rust |
 
 ## Customizations
 
@@ -44,4 +46,4 @@ by default. Instead, it uses musl libc, which is not binary-compatible with glib
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/rust/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/rust/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

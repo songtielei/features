@@ -7,7 +7,7 @@ A cross-platform, language-agnostic binary package manager
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/conda:2": {}
+    "ghcr.io/songtielei/features/conda:2": {}
 }
 ```
 
@@ -17,6 +17,9 @@ A cross-platform, language-agnostic binary package manager
 |-----|-----|-----|-----|
 | version | Select or enter a conda version. | string | latest |
 | addCondaForge | Add conda-forge channel to the config? | boolean | false |
+| condaChannelMain | Primary Anaconda channel URL | string | https://repo.anaconda.com/pkgs/main |
+| condaChannelR | R Anaconda channel URL | string | https://repo.anaconda.com/pkgs/r |
+| minicondaUrl | Default Miniconda installer URL template | string | https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-${MINICONDA_ARCH}.sh |
 
 ## Using Conda
 
@@ -35,11 +38,11 @@ conda install python=3.7
 
 ## OS Support
 
-This Feature should work on recent versions of Debian/Ubuntu-based distributions with the `apt` package manager installed.
+This Feature should work on recent versions of Debian/Ubuntu-based distributions with the `apt` package manager installed. Both `x86_64` and `aarch64` architectures are supported.
 
 `bash` is required to execute the `install.sh` script.
 
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/conda/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/conda/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
