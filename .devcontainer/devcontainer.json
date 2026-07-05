@@ -1,7 +1,7 @@
 {
     "image": "mcr.microsoft.com/devcontainers/javascript-node:3-22",
     "features": {
-        "ghcr.nju.edu.cn/devcontainers/features/docker-in-docker:2": {}
+        "swr.cn-north-4.myhuaweicloud.com/devcontainer-feature/features/docker-in-docker:3.0.1": {}
     },
     "postCreateCommand": "npm install -g @devcontainers/cli",
     "hostRequirements": {
