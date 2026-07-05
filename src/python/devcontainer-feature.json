@@ -1,6 +1,6 @@
 {
   "id": "python",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "name": "Python",
   "documentationURL": "https://github.com/devcontainers/features/tree/main/src/python",
   "description": "Installs the provided version of Python, as well as PIPX, and other common Python utilities.  JupyterLab is conditionally installed with the python feature. Note: May require source code compilation.",
@@ -19,7 +19,7 @@
         "3.7",
         "3.6"
       ],
-      "default": "os-provided",
+      "default": "3.12.9",
       "description": "Select a Python version to install."
     },
     "installTools": {
