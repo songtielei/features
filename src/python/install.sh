@@ -530,7 +530,7 @@ install_cosign() {
     COSIGN_VERSION="latest"
     local cosign_url='${COSIGN_REPO_URL}'
     local architecture=$(get_architecture)
-
+    echo "cosign_url: ${cosign_url}"
     find_version_from_git_tags COSIGN_VERSION "${cosign_url}"
 
     # Remove 'v' prefix if present for download URL
