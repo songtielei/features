@@ -36,10 +36,10 @@ PYTHON_SOURCE_GPG_KEYS="64E628F8D684696D B26995E310250568 2D347EA6AA65421D FB992
 KEYSERVER_PROXY="${HTTPPROXY:-"${HTTP_PROXY:-""}"}"
 
 # Configurable URLs for external resources
-PYTHON_DOWNLOAD_BASE_URL="${PYTHONDOWNLOADBASEURL:-"https://www.python.org/ftp/python"}"
-PYTHON_REPO_URL="${PYTHONREPOURL:-"https://github.com/python/cpython"}"
-OPENSSL_REPO_URL="${OPENSSLREPOURL:-"https://github.com/openssl/openssl"}"
-COSIGN_REPO_URL="${COSIGNREPOURL:-"https://github.com/sigstore/cosign"}"
+PYTHON_DOWNLOAD_BASE_URL="${PYTHONDOWNLOADBASEURL:-"https://mirrors.tuna.tsinghua.edu.cn/python"}"
+PYTHON_REPO_URL="${PYTHONREPOURL:-"https://gitee.com/songtielei/cpython"}"
+OPENSSL_REPO_URL="${OPENSSLREPOURL:-"https://gitee.com/songtielei/openssl"}"
+COSIGN_REPO_URL="${COSIGNREPOURL:-"https://gitee.com/songtielei/cosign"}"
 KEYS_OPENPGP_URL="${KEYSOPENPGPURL:-"https://keys.openpgp.org"}"
 
 set -e
