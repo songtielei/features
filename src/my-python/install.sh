@@ -31,10 +31,10 @@ gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"
 ./configure \
     --build="$gnuArch" \
     --enable-loadable-sqlite-extensions \
-    --enable-optimizations \
+    # --enable-optimizations \
     --enable-option-checking=fatal \
     --enable-shared \
-    $(test "${gnuArch%%-*}" != 'riscv64' && echo '--with-lto') \
+    # $(test "${gnuArch%%-*}" != 'riscv64' && echo '--with-lto') \
     --with-ensurepip
 
 nproc="$(nproc)"
