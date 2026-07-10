@@ -83,10 +83,10 @@ updaterc() {
         elif [ -f "/etc/zshrc" ]; then
             _zshrc="/etc/zshrc"
         fi
-        if [ -n "${_bashrc}" ] && ! grep -q "$1" "${_bashrc}"; then
+        if [ -n "${_bashrc}" ] && ! grep -qF "$1" "${_bashrc}"; then
             echo -e "$1" >> "${_bashrc}"
         fi
-        if [ -n "${_zshrc}" ] && ! grep -q "$1" "${_zshrc}"; then
+        if [ -n "${_zshrc}" ] && ! grep -qF "$1" "${_zshrc}"; then
             echo -e "$1" >> "${_zshrc}"
         fi
     fi
@@ -94,13 +94,19 @@ updaterc() {
 
 # Create symlink for current version and set default
 add_symlink() {
-    local version_path="${PYTHON_INSTALL_PATH}/${PYTHON_VERSION}"
+    local uv_python_path
+    uv_python_path=$(uv python find "${PYTHON_VERSION}")
+    # Create version symlink so that ${PYTHON_INSTALL_PATH}/${version} points to the actual uv directory
+    local uv_install_dir
+    uv_install_dir=$(dirname "$(dirname "${uv_python_path}")")
+
     local current_path="${PYTHON_INSTALL_PATH}/current"
+    echo "(*) Setting current Python version to ${uv_install_dir} at ${current_path}"
     if [ ! -d "${current_path}" ]; then
-        ln -s -r "${version_path}" "${current_path}"
+        ln -s -r "${uv_install_dir}" "${current_path}"
     elif [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
         rm -f "${current_path}"
-        ln -s -r "${version_path}" "${current_path}"
+        ln -s -r "${uv_install_dir}" "${current_path}"
     fi
 }
 
@@ -135,7 +141,7 @@ install_using_uv() {
     fi
     # Download and install Python (pre-built binaries)
     echo "(*) Downloading and installing Python ${version}..."
-    uv python install --no-symlink "${version}"
+    uv python install --no-bin "${version}"
 
     local uv_python_path
     uv_python_path=$(uv python find "${version}")
@@ -145,30 +151,30 @@ install_using_uv() {
     fi
     echo "(*) Python ${version} installed at ${uv_python_path}"
 
-    # Create symlink structure to match devcontainer conventions
-    mkdir -p "${install_path}/bin"
-    local uv_install_dir
-    uv_install_dir=$(dirname "$(dirname "${uv_python_path}")")
+#     # Create symlink structure to match devcontainer conventions
+#     mkdir -p "${install_path}/bin"
+#     local uv_install_dir
+#     uv_install_dir=$(dirname "$(dirname "${uv_python_path}")")
 
-    # Symlink common binaries
-    for bin in python3 python pip3 pip idle3 idle pydoc3 pydoc python3-config python-config; do
-        if [ -f "${uv_install_dir}/bin/${bin}" ]; then
-            ln -sf "${uv_install_dir}/bin/${bin}" "${install_path}/bin/${bin}"
-        fi
-    done
-    # Ensure python -> python3 symlink
-    if [ ! -f "${install_path}/bin/python" ]; then
-        ln -sf "${install_path}/bin/python3" "${install_path}/bin/python"
-    fi
-    # Ensure pip3 -> python3 -m pip fallback
-    if [ ! -f "${install_path}/bin/pip3" ]; then
-        cat > "${install_path}/bin/pip3" << 'EOF'
-#!/usr/bin/env bash
-exec python3 -m pip "$@"
-EOF
-        chmod +x "${install_path}/bin/pip3"
-        ln -sf "${install_path}/bin/pip3" "${install_path}/bin/pip"
-    fi
+#     # Symlink common binaries
+#     for bin in python3 python pip3 pip idle3 idle pydoc3 pydoc python3-config python-config; do
+#         if [ -f "${uv_install_dir}/bin/${bin}" ]; then
+#             ln -sf "${uv_install_dir}/bin/${bin}" "${install_path}/bin/${bin}"
+#         fi
+#     done
+#     # Ensure python -> python3 symlink
+#     if [ ! -f "${install_path}/bin/python" ]; then
+#         ln -sf "${install_path}/bin/python3" "${install_path}/bin/python"
+#     fi
+#     # Ensure pip3 -> python3 -m pip fallback
+#     if [ ! -f "${install_path}/bin/pip3" ]; then
+#         cat > "${install_path}/bin/pip3" << 'EOF'
+# #!/usr/bin/env bash
+# exec python3 -m pip "$@"
+# EOF
+#         chmod +x "${install_path}/bin/pip3"
+#         ln -sf "${install_path}/bin/pip3" "${install_path}/bin/pip"
+#     fi
 }
 
 # -------------------------------
