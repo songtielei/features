@@ -18,18 +18,18 @@ set -e
 # User inputs from devcontainer-feature.json
 PYTHON_VERSION="${VERSION:-"3.14.6"}"
 INSTALL_PYTHON_TOOLS="${INSTALLTOOLS:-"true"}"
-PYTHON_INSTALL_PATH="${INSTALLPATH:-"/usr/local/python"}"
+PYTHON_INSTALL_PATH="${INSTALLPATH:-"/usr/local/share/uv-python"}"
 OVERRIDE_DEFAULT_VERSION="${OVERRIDEDEFAULTVERSION:-"true"}"
 USERNAME="${USERNAME:-"${_REMOTE_USER:-"automatic"}"}"
 UPDATE_RC="${UPDATE_RC:-"true"}"
-INSTALL_JUPYTERLAB="${INSTALLJUPYTERLAB:-"false"}"
-CONFIGURE_JUPYTERLAB_ALLOW_ORIGIN="${CONFIGUREJUPYTERLABALLOWORIGIN:-""}"
 ADDITIONAL_VERSIONS="${ADDITIONALVERSIONS:-""}"
 
 # Local archive directory for offline Python installation
 # If set, the script will look for pre-downloaded python-build-standalone tarballs
 # matching the pattern: cpython-<version>+<date>-<triplet>-install_only_stripped.tar.gz
-LOCAL_PYTHON_ARCHIVE_DIR="${LOCALPYTHONARCHIVEDIR:-"./"}"
+UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR:-"file://$(pwd)/"}"
+export UV_PYTHON_INSTALL_DIR="${PYTHON_INSTALL_PATH}"
+export UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR}"
 
 # Default tools to install via pipx (can be overridden by TOOLSTOINSTALL)
 IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL:-flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest}"
@@ -37,7 +37,6 @@ IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL:-flake8,autopep8,black,ya
 # Use Tsinghua PyPI mirror to speed up installs (can be overridden by user)
 export PIP_INDEX_URL="${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 export PIP_TRUSTED_HOST="${PIP_TRUSTED_HOST:-pypi.tuna.tsinghua.edu.cn}"
-export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-/usr/local/share/uv-python}"
 # Set default pipx locations
 export PIPX_HOME="${PIPX_HOME:-"/usr/local/py-utils"}"
 export PIPX_BIN_DIR="${PIPX_HOME}/bin"
@@ -119,7 +118,7 @@ sudo_if() {
 # -------------------------------
 
 install_using_uv() {
-    export UV_PYTHON_INSTALL_MIRROR="file://$(pwd)/"
+
     local version="$1"
     local install_path="${PYTHON_INSTALL_PATH}/${version}"
     if [ -d "${install_path}" ]; then
@@ -135,6 +134,7 @@ install_using_uv() {
         pipx install uv
     fi
     # Download and install Python (pre-built binaries)
+    echo "(*) Downloading and installing Python ${version}..."
     uv python install --no-symlink "${version}"
 
     if [ -z "${uv_python_path}" ] || [ ! -f "${uv_python_path}" ]; then
@@ -178,42 +178,46 @@ groupadd -r python 2>/dev/null || true
 usermod -a -G python "${USERNAME}"
 
 # Install the primary Python version
-if [ "${PYTHON_VERSION}" != "none" ]; then
-    install_using_uv "${PYTHON_VERSION}"
-    # Set current symlink
-    add_symlink
-    # Set PIPX_DEFAULT_PYTHON to the current Python
-    PIPX_DEFAULT_PYTHON="${PYTHON_INSTALL_PATH}/current/bin/python3"
-    export PIPX_DEFAULT_PYTHON
-    # Update PATH for this session
-    export PATH="${PYTHON_INSTALL_PATH}/current/bin:${PIPX_BIN_DIR}:${PATH}"
-
-    # Install additional versions (if any) without overriding default
-    if [ -n "${ADDITIONAL_VERSIONS}" ]; then
-        OLDIFS=$IFS
-        IFS=","
-        for extra_version in ${ADDITIONAL_VERSIONS}; do
-            install_using_uv "${extra_version}"
-        done
-        IFS=$OLDIFS
-    fi
-
-    # Set proper permissions
-    chown -R "${USERNAME}:python" "${PYTHON_INSTALL_PATH}"
-    chmod -R g+r+w "${PYTHON_INSTALL_PATH}"
-    find "${PYTHON_INSTALL_PATH}" -type d -print0 | xargs -0 -n 1 chmod g+s
-
-    # Update rc files
-    updaterc "export PYTHON_PATH=\"${PYTHON_INSTALL_PATH}/current\""
-    updaterc "export PIPX_HOME=\"${PIPX_HOME}\""
-    updaterc "export PIPX_BIN_DIR=\"${PIPX_BIN_DIR}\""
-    updaterc "export PIPX_DEFAULT_PYTHON=\"${PYTHON_INSTALL_PATH}/current/bin/python3\""
-    updaterc "if [[ \"\${PATH}\" != *\"${PYTHON_INSTALL_PATH}/current/bin\"* ]]; then export PATH=\"${PYTHON_INSTALL_PATH}/current/bin:\${PATH}\"; fi"
-    updaterc "if [[ \"\${PATH}\" != *\"${PIPX_BIN_DIR}\"* ]]; then export PATH=\"\${PATH}:${PIPX_BIN_DIR}\"; fi"
-else
+if [ "${PYTHON_VERSION}" == "none" ]; then
     echo "(!) Skipping Python installation because VERSION=none"
     exit 0
 fi
+install_using_uv "${PYTHON_VERSION}"
+# Set current symlink
+add_symlink
+# Set PIPX_DEFAULT_PYTHON to the current Python
+PIPX_DEFAULT_PYTHON="${PYTHON_INSTALL_PATH}/current/bin/python3"
+export PIPX_DEFAULT_PYTHON
+# Update PATH for this session
+export PATH="${PYTHON_INSTALL_PATH}/current/bin:${PATH}"
+
+# Install additional versions (if any) without overriding default
+if [ -n "${ADDITIONAL_VERSIONS}" ]; then
+    OLDIFS=$IFS
+    IFS=","
+    for extra_version in ${ADDITIONAL_VERSIONS}; do
+        install_using_uv "${extra_version}"
+    done
+    IFS=$OLDIFS
+fi
+
+# Set proper permissions
+chown -R "${USERNAME}:python" "${PYTHON_INSTALL_PATH}"
+chmod -R g+r+w "${PYTHON_INSTALL_PATH}"
+find "${PYTHON_INSTALL_PATH}" -type d -print0 | xargs -0 -n 1 chmod g+s
+
+# Update rc files
+# Shell RC 文件（RC 全称 Run Commands）是 Shell 的启动配置文件。
+# .bashrc：每次打开新的交互式终端（比如新建一个标签页）都会执行。
+# .bash_profile（或 .profile）：仅在登录 Shell 时执行（比如通过 SSH 远程连接，或 macOS 打开终端时的首次启动）。
+
+updaterc "export PYTHON_PATH=\"${PYTHON_INSTALL_PATH}/current\""
+updaterc "export PIPX_HOME=\"${PIPX_HOME}\""
+updaterc "export PIPX_BIN_DIR=\"${PIPX_BIN_DIR}\""
+updaterc "export PIPX_DEFAULT_PYTHON=\"${PYTHON_INSTALL_PATH}/current/bin/python3\""
+updaterc "if [[ \"\${PATH}\" != *\"${PYTHON_INSTALL_PATH}/current/bin\"* ]]; then export PATH=\"${PYTHON_INSTALL_PATH}/current/bin:\${PATH}\"; fi"
+updaterc "if [[ \"\${PATH}\" != *\"${PIPX_BIN_DIR}\"* ]]; then export PATH=\"\${PATH}:${PIPX_BIN_DIR}\"; fi"
+
 
 # -------------------------------
 # 5. Install Python tools via pipx
