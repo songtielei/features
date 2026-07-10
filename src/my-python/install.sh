@@ -137,10 +137,13 @@ install_using_uv() {
     echo "(*) Downloading and installing Python ${version}..."
     uv python install --no-symlink "${version}"
 
+    local uv_python_path
+    uv_python_path=$(uv python find "${version}")
     if [ -z "${uv_python_path}" ] || [ ! -f "${uv_python_path}" ]; then
         echo "(!) Failed to locate Python ${version} installed by uv"
         exit 1
     fi
+    echo "(*) Python ${version} installed at ${uv_python_path}"
 
     # Create symlink structure to match devcontainer conventions
     mkdir -p "${install_path}/bin"
