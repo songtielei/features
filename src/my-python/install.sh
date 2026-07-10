@@ -242,12 +242,6 @@ if [ "${INSTALL_PYTHON_TOOLS}" = "true" ]; then
     chmod -R g+r+w "${PIPX_HOME}"
     find "${PIPX_HOME}" -type d -print0 | xargs -0 -n 1 chmod g+s
 
-    # Upgrade pip for the current Python (if not using system version)
-    if [ "${PYTHON_VERSION}" != "os-provided" ] && [ "${PYTHON_VERSION}" != "system" ]; then
-        echo "Upgrading pip..."
-        "${PIPX_DEFAULT_PYTHON}" -m pip install --no-cache-dir --upgrade pip
-    fi
-
     # Install each tool (skip if already installed)
     for util in "${DEFAULT_UTILS[@]}"; do
         if ! command -v "${util}" >/dev/null 2>&1; then

@@ -1,6 +1,6 @@
 {
   "id": "my-python",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "name": "Python",
   "documentationURL": "https://github.com/devcontainers/features/tree/main/src/python",
   "description": "Installs the provided version of Python via uv, as well as PIPX, and other common Python utilities. JupyterLab is conditionally installed with the python feature.",
@@ -46,6 +46,11 @@
       "type": "string",
       "default": "",
       "description": "Configure JupyterLab to accept HTTP requests from the specified origin"
+    },
+    "localPythonArchiveDir": {
+      "type": "string",
+      "default": "",
+      "description": "Directory containing pre-downloaded python-build-standalone tarballs. File pattern: cpython-<version>+<date>-<triplet>-install_only_stripped.tar.gz"
     }
   },
   "containerEnv": {
