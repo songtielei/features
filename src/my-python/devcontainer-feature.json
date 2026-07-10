@@ -1,9 +1,9 @@
 {
   "id": "my-python",
-  "version": "1.8.8",
+  "version": "2.0.0",
   "name": "Python",
   "documentationURL": "https://github.com/devcontainers/features/tree/main/src/python",
-  "description": "Installs the provided version of Python, as well as PIPX, and other common Python utilities.  JupyterLab is conditionally installed with the python feature. Note: May require source code compilation.",
+  "description": "Installs the provided version of Python via uv, as well as PIPX, and other common Python utilities. JupyterLab is conditionally installed with the python feature.",
   "options": {
     "version": {
       "type": "string",
@@ -32,16 +32,6 @@
       "default": "flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest,pylint",
       "description": "Comma-separated list of tools to install when 'installTools' is true. Defaults to a set of common Python tools like pylint."
     },
-    "optimize": {
-      "type": "boolean",
-      "default": false,
-      "description": "Optimize Python for performance when compiled (slow)"
-    },
-    "enableShared": {
-      "type": "boolean",
-      "default": false,
-      "description": "Enable building a shared Python library"
-    },
     "installPath": {
       "type": "string",
       "default": "/usr/local/python",
@@ -56,37 +46,6 @@
       "type": "string",
       "default": "",
       "description": "Configure JupyterLab to accept HTTP requests from the specified origin"
-    },
-    "httpProxy": {
-      "type": "string",
-      "default": "",
-      "description": "Connect to GPG keyservers using a proxy for fetching source code signatures by configuring this option"
-    }
-    ,
-    "pythonDownloadBaseUrl": {
-      "type": "string",
-      "default": "https://www.python.org/ftp/python",
-      "description": "Base URL used to download CPython release tarballs"
-    },
-    "pythonRepoUrl": {
-      "type": "string",
-      "default": "https://github.com/python/cpython",
-      "description": "Repository URL used for CPython version discovery"
-    },
-    "opensslRepoUrl": {
-      "type": "string",
-      "default": "https://github.com/openssl/openssl",
-      "description": "Repository URL used for OpenSSL version discovery and downloads"
-    },
-    "cosignRepoUrl": {
-      "type": "string",
-      "default": "https://github.com/sigstore/cosign",
-      "description": "Repository URL used for cosign version discovery and downloads"
-    },
-    "keysOpenpgpUrl": {
-      "type": "string",
-      "default": "https://keys.openpgp.org",
-      "description": "Base URL for the keys.openpgp.org keyserver mirror"
     }
   },
   "containerEnv": {
