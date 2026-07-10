@@ -16,7 +16,7 @@ set -e
 # -------------------------------
 
 # User inputs from devcontainer-feature.json
-PYTHON_VERSION="${VERSION:-"latest"}"
+PYTHON_VERSION="${VERSION:-"3.14.6"}"
 INSTALL_PYTHON_TOOLS="${INSTALLTOOLS:-"true"}"
 PYTHON_INSTALL_PATH="${INSTALLPATH:-"/usr/local/python"}"
 OVERRIDE_DEFAULT_VERSION="${OVERRIDEDEFAULTVERSION:-"true"}"
@@ -26,17 +26,24 @@ INSTALL_JUPYTERLAB="${INSTALLJUPYTERLAB:-"false"}"
 CONFIGURE_JUPYTERLAB_ALLOW_ORIGIN="${CONFIGUREJUPYTERLABALLOWORIGIN:-""}"
 ADDITIONAL_VERSIONS="${ADDITIONALVERSIONS:-""}"
 
+# Local archive directory for offline Python installation
+# If set, the script will look for pre-downloaded python-build-standalone tarballs
+# matching the pattern: cpython-<version>+<date>-<triplet>-install_only_stripped.tar.gz
+LOCAL_PYTHON_ARCHIVE_DIR="${LOCALPYTHONARCHIVEDIR:-"./"}"
+
 # Default tools to install via pipx (can be overridden by TOOLSTOINSTALL)
 IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL:-flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest}"
 
 # Use Tsinghua PyPI mirror to speed up installs (can be overridden by user)
 export PIP_INDEX_URL="${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 export PIP_TRUSTED_HOST="${PIP_TRUSTED_HOST:-pypi.tuna.tsinghua.edu.cn}"
-
+export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-/usr/local/share/uv-python}"
 # Set default pipx locations
 export PIPX_HOME="${PIPX_HOME:-"/usr/local/py-utils"}"
 export PIPX_BIN_DIR="${PIPX_HOME}/bin"
 export PIPX_DEFAULT_PYTHON=""  # Will be set after Python installation
+# pipx installs to PIPX_BIN_DIR, ensure it's on PATH for subsequent uv calls
+export PATH="${PIPX_BIN_DIR}:${PATH}"
 
 # -------------------------------
 # 2. Helper functions
@@ -112,6 +119,7 @@ sudo_if() {
 # -------------------------------
 
 install_using_uv() {
+    export UV_PYTHON_INSTALL_MIRROR="file://$(pwd)/"
     local version="$1"
     local install_path="${PYTHON_INSTALL_PATH}/${version}"
     if [ -d "${install_path}" ]; then
@@ -126,11 +134,9 @@ install_using_uv() {
         echo "(*) Installing uv via pipx..."
         pipx install uv
     fi
-
     # Download and install Python (pre-built binaries)
-    uv python install "${version}"
-    local uv_python_path
-    uv_python_path=$(uv python find "${version}")
+    uv python install --no-symlink "${version}"
+
     if [ -z "${uv_python_path}" ] || [ ! -f "${uv_python_path}" ]; then
         echo "(!) Failed to locate Python ${version} installed by uv"
         exit 1
@@ -240,52 +246,5 @@ if [ "${INSTALL_PYTHON_TOOLS}" = "true" ]; then
     done
 fi
 
-# -------------------------------
-# 6. Install JupyterLab (optional)
-# -------------------------------
-
-if [ "${INSTALL_JUPYTERLAB}" = "true" ]; then
-    echo "(*) Installing JupyterLab..."
-    if [ -z "${PIPX_DEFAULT_PYTHON}" ]; then
-        echo "(!) Python not found, cannot install JupyterLab."
-        exit 1
-    fi
-
-    INSTALL_UNDER_ROOT=true
-    if [ "$(id -u)" -eq 0 ] && [ "${USERNAME}" != "root" ]; then
-        INSTALL_UNDER_ROOT=false
-    fi
-
-    # Install JupyterLab and git extension
-    if [ "${INSTALL_UNDER_ROOT}" = true ]; then
-        "${PIPX_DEFAULT_PYTHON}" -m pip install --upgrade --no-cache-dir jupyterlab jupyterlab-git
-    else
-        sudo_if "${PIPX_DEFAULT_PYTHON}" -m pip install --user --upgrade --no-cache-dir jupyterlab jupyterlab-git
-        # Symlink .local/bin to /usr/local/jupyter
-        local user_local_bin="/home/${USERNAME}/.local/bin"
-        if [ -d "${user_local_bin}" ]; then
-            ln -sf "${user_local_bin}" /usr/local/jupyter
-        else
-            echo "Warning: ${user_local_bin} not found, JupyterLab may not be in PATH for root."
-        fi
-    fi
-
-    # Configure allow_origin if provided
-    if [ -n "${CONFIGURE_JUPYTERLAB_ALLOW_ORIGIN}" ]; then
-        local config_dir
-        if [ "${INSTALL_UNDER_ROOT}" = true ]; then
-            config_dir="/root/.jupyter"
-        else
-            config_dir="/home/${USERNAME}/.jupyter"
-        fi
-        local config_file="${config_dir}/jupyter_server_config.py"
-        mkdir -p "${config_dir}"
-        touch "${config_file}"
-        grep -q "c.ServerApp.allow_origin" "${config_file}" || \
-            echo "c.ServerApp.allow_origin = '${CONFIGURE_JUPYTERLAB_ALLOW_ORIGIN}'" >> "${config_file}"
-        grep -q "c.NotebookApp.allow_origin" "${config_file}" || \
-            echo "c.NotebookApp.allow_origin = '${CONFIGURE_JUPYTERLAB_ALLOW_ORIGIN}'" >> "${config_file}"
-    fi
-fi
 
 echo "Done!"
