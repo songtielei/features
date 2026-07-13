@@ -194,11 +194,6 @@ fi
 install_using_uv "${PYTHON_VERSION}"
 # Set current symlink
 add_symlink
-# Set PIPX_DEFAULT_PYTHON to the current Python
-PIPX_DEFAULT_PYTHON="${PYTHON_INSTALL_PATH}/current/bin/python3"
-export PIPX_DEFAULT_PYTHON
-# Update PATH for this session
-export PATH="${PYTHON_INSTALL_PATH}/current/bin:${PATH}"
 
 # Install additional versions (if any) without overriding default
 if [ -n "${ADDITIONAL_VERSIONS}" ]; then
