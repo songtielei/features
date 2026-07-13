@@ -27,9 +27,9 @@ ADDITIONAL_VERSIONS="${ADDITIONALVERSIONS:-""}"
 # Local archive directory for offline Python installation
 # If set, the script will look for pre-downloaded python-build-standalone tarballs
 # matching the pattern: cpython-<version>+<date>-<triplet>-install_only_stripped.tar.gz
-UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR:-"file://$(pwd)/"}"
+# UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR:-"file://$(pwd)/"}"
 export UV_PYTHON_INSTALL_DIR="${PYTHON_INSTALL_PATH}"
-export UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR}"
+export UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR:-"https://registry.npmmirror.com/-/binary/python-build-standalone"}"
 
 # Default tools to install via pipx (can be overridden by TOOLSTOINSTALL)
 IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL:-flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest}"
