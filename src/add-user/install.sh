@@ -43,7 +43,12 @@ else
 fi
 
 # 配置 sudoers（无密码）
+mkdir -p /etc/sudoers.d
 SUDOERS_FILE="/etc/sudoers.d/$USERNAME"
 echo "$USERNAME ALL=(root) NOPASSWD:ALL" > "$SUDOERS_FILE"
 chmod 0440 "$SUDOERS_FILE"
+# 可选：检查语法（若 visudo 支持 -f）
+if command -v visudo >/dev/null 2>&1; then
+    visudo -c -f "$SUDOERS_FILE" 2>/dev/null || echo "警告：sudoers 语法检查失败，请手动验证" >&2
+fi
 echo "sudo 权限已配置（无密码）"
