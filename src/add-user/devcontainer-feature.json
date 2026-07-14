@@ -1,0 +1,14 @@
+{
+  "id": "add-user",
+  "version": "0.0.1",
+  "name": "Add User",
+  "documentationURL": "https://github.com/devcontainers/features/tree/main/src/add-user",
+  "description": "Adds a new user to the system with the specified username and group.",
+  "options": {
+    "username": {
+      "type": "string",
+      "default": "vscode",
+      "description": "The username of the user to add."
+    }
+  }
+}
