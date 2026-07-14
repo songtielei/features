@@ -1,6 +1,6 @@
 {
   "id": "my-python",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "name": "Python",
   "documentationURL": "https://github.com/devcontainers/features/tree/main/src/python",
   "description": "Installs the provided version of Python via uv, as well as PIPX, and other common Python utilities. JupyterLab is conditionally installed with the python feature.",
@@ -59,7 +59,7 @@
     }
   },
   "installsAfter": [
-    "ghcr.io/devcontainers/features/common-utils",
-    "ghcr.io/devcontainers/features/oryx"
+    "swr.cn-north-4.myhuaweicloud.com/devcontainer-feature/features/common-utils:2.5.9",
+    "swr.cn-north-4.myhuaweicloud.com/devcontainer-feature/features/oryx:2.0.0"
   ]
 }
