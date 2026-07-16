@@ -52,7 +52,7 @@ setup_login_env() {
 export NVM_DIR="/usr/local/share/nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # 加载 nvm
 export PNPM_HOME="/usr/local/share/pnpm"
-export PATH="${PNPM_HOME}:${PATH}"
+export PATH="${PNPM_HOME}/bin:${PATH}"
 EOF
     chmod 644 /etc/profile.d/00-restore-env.sh
     echo "已生成 /etc/profile.d/00-restore-env.sh"
@@ -150,8 +150,8 @@ install_pnpm() {
     echo "安装 pnpm@${PNPM_VERSION} ..."
     npm install -g "pnpm@${PNPM_VERSION}"
 
-    # 将 PNPM_HOME 加入当前会话 PATH
-    export PATH="${PNPM_HOME}:${PATH}"
+    # 将 PNPM_HOME/bin 加入当前会话 PATH
+    export PATH="${PNPM_HOME}/bin:${PATH}"
 
     echo "当前 pnpm 版本: $(pnpm -v)"
 }
