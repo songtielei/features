@@ -28,7 +28,7 @@ pnpm install -g "$PACKAGE"
 
 # Set up launcher and shell integration (pass target if provided)
 echo "Setting up Claude Code..."
-claude install ${TARGET:+"$TARGET"}
+# claude install ${TARGET:+"$TARGET"}
 
 echo ""
 echo "✅ Installation complete!"
