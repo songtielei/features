@@ -51,6 +51,8 @@ setup_login_env() {
     cat > /etc/profile.d/00-restore-env.sh <<'EOF'
 export NVM_DIR="/usr/local/share/nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # 加载 nvm
+export PNPM_HOME="/usr/local/share/pnpm"
+export PATH="${PNPM_HOME}:${PATH}"
 EOF
     chmod 644 /etc/profile.d/00-restore-env.sh
     echo "已生成 /etc/profile.d/00-restore-env.sh"
@@ -140,8 +142,17 @@ install_pnpm() {
     fi
 
     . "${NVM_DIR}/nvm.sh"
+
+    # 设置 pnpm 全局 bin 目录到系统级路径，避免 root 家目录不在 PATH 的问题
+    export PNPM_HOME="/usr/local/share/pnpm"
+    mkdir -p "${PNPM_HOME}"
+
     echo "安装 pnpm@${PNPM_VERSION} ..."
     npm install -g "pnpm@${PNPM_VERSION}"
+
+    # 将 PNPM_HOME 加入当前会话 PATH
+    export PATH="${PNPM_HOME}:${PATH}"
+
     echo "当前 pnpm 版本: $(pnpm -v)"
 }
 
