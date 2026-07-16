@@ -1,6 +1,6 @@
 {
     "id": "claude-code",
-    "version": "2.0.4",
+    "version": "2.0.5",
     "name": "claude-code",
     "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/claude-code",
     "description": "Claude Code is an agentic coding tool that lives in your terminal",
@@ -21,5 +21,7 @@
             ]
         }
     },
-    "installsAfter": []
+    "installsAfter": [
+        "swr.cn-north-4.myhuaweicloud.com/devcontainer-feature/features/my-node:latest"
+    ]
 }
