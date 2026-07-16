@@ -22,8 +22,4 @@ su - "$_REMOTE_USER" <<EOF
 bash "$BOOTSTRAP_SCRIPT" "$VERSION"
 EOF
 
-# Copy the binary to /usr/local/bin for global access
-# It's installed in ~/.local/bin/claude and there's no option to override the install location
-cp "$_REMOTE_USER_HOME/.local/bin/claude" /usr/local/bin/claude
-
 echo 'Done!'
