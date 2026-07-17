@@ -14,7 +14,7 @@
                 "22",
                 "20"
             ],
-            "default": "lts",
+            "default": "v22.13",
             "description": "Select or enter a Node.js version to install"
         },
         "nodeGypDependencies": {
