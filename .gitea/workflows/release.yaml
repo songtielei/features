@@ -38,6 +38,9 @@ jobs:
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
+        env:
+          HTTP_PROXY: http://invalid-proxy:1234
+          HTTPS_PROXY: http://invalid-proxy:1234
         with:
           node-version: '22'
           check-latest: true
