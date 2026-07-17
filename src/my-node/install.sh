@@ -66,9 +66,9 @@ updaterc() {
 
     local nvm_init
     nvm_init='export NVM_DIR="/usr/local/share/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # 加载 nvm'
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # 加载 nvm
 export PNPM_HOME="/usr/local/share/pnpm"
-export PATH="${PNPM_HOME}/bin:${PATH}"
+export PATH="${PNPM_HOME}/bin:${PATH}"'
 
     # 系统级 bashrc
     if [ -f /etc/bash.bashrc ]; then
