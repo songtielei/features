@@ -38,10 +38,8 @@ jobs:
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
-        env:
-          USE_NODE_VERSIONS: false          # 关闭内置缓存，强制走镜像
         with:
-          node-version: '20'
+          node-version: '20.20.2'
           node-mirror: https://npmmirror.com/mirrors/node/
           registry-url: https://registry.npmmirror.com/
 
