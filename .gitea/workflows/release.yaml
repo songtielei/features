@@ -39,8 +39,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         env:
-          HTTP_PROXY: http://npmmirror.com/mirrors/node/
-          HTTPS_PROXY: https://npmmirror.com/mirrors/node/
+          HTTP_PROXY: http://npmmirror.com
+          HTTPS_PROXY: https://npmmirror.com
         with:
           node-version: '22'
           check-latest: true
