@@ -43,7 +43,7 @@ jobs:
           HTTPS_PROXY: http://127.0.0.1:9
           NO_PROXY: npmmirror.com,registry.npmmirror.com   # 让这些域名不走代理
         with:
-          node-version: '22'
+          node-version: '22.23.1'
           check-latest: true
           mirror: https://npmmirror.com/mirrors/node/
           registry-url: https://registry.npmmirror.com/
