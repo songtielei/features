@@ -39,8 +39,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         env:
-          HTTP_PROXY: http://npmmirror.com
-          HTTPS_PROXY: https://npmmirror.com
+          HTTP_PROXY: http://127.0.0.1:9      # 无效代理，阻止 GitHub 访问
+          HTTPS_PROXY: http://127.0.0.1:9
+          NO_PROXY: npmmirror.com,registry.npmmirror.com   # 让这些域名不走代理
         with:
           node-version: '22'
           check-latest: true
