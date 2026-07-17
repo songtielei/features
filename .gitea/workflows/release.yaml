@@ -36,6 +36,9 @@ jobs:
           username: ${{ env.USERNAME }}
           password: ${{ env.PASSWORD }}
 
+      - name: Clear tool cache
+        run: rm -rf ~/.cache/actions
+
       - name: Block GitHub via hosts
         run: |
           sudo echo "127.0.0.1 github.com" | sudo tee -a /etc/hosts
