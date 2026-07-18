@@ -24,7 +24,9 @@ else
 fi
 
 echo "Installing Claude Code via pnpm..."
-pnpm install -g "$PACKAGE"
+# 查看全局安装的包路径
+# pnpm root -g
+pnpm install -g "$PACKAGE" --include=optional -y
 
 # Set up launcher and shell integration (pass target if provided)
 echo "Setting up Claude Code..."
