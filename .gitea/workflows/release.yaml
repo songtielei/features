@@ -36,20 +36,26 @@ jobs:
           username: ${{ env.USERNAME }}
           password: ${{ env.PASSWORD }}
 
-      - name: Clear tool cache
-        run: rm -rf ~/.cache/actions
+      # - name: Clear tool cache
+      #   run: rm -rf ~/.cache/actions
 
-      - name: Block GitHub via hosts
-        run: |
-          sudo echo "127.0.0.1 github.com" | sudo tee -a /etc/hosts
-          sudo echo "127.0.0.1 raw.githubusercontent.com" | sudo tee -a /etc/hosts  # 可选，防止其他子域名
+      # - name: Block GitHub via hosts
+      #   run: |
+      #     sudo echo "127.0.0.1 github.com" | sudo tee -a /etc/hosts
+      #     sudo echo "127.0.0.1 raw.githubusercontent.com" | sudo tee -a /etc/hosts  # 可选，防止其他子域名
+
+      # - name: Setup Node.js
+      #   uses: actions/setup-node@v6
+      #   with:
+      #     node-version: v22.23.1
+      #     mirror: https://npmmirror.com/mirrors/node/
+      #     registry-url: https://registry.npmmirror.com/
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/irby-setup-node-nvm@v1
         with:
-          node-version: v22.23.1
+          node-version: '22.23.1'
           mirror: https://npmmirror.com/mirrors/node/
-          registry-url: https://registry.npmmirror.com/
 
       - name: Install devcontainer CLI
         run: npm install -g @devcontainers/cli
