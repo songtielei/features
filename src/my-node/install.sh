@@ -20,6 +20,9 @@ NVM_VERSION="${NVMVERSION:-latest}"     # 默认使用 nvm 主分支
 # nvm 安装目录（系统级）
 NVM_DIR="${NVM_DIR:-/usr/local/share/nvm}"
 
+# 非 root 用户名（devcontainer 传入 _REMOTE_USER，例如 vscode）
+USERNAME="${USERNAME:-"${_REMOTE_USER:-vscode}"}"
+
 # 是否更新系统级 shell rc 文件（bashrc / zshrc）
 UPDATE_RC="${UPDATE_RC:-true}"
 
@@ -117,6 +120,13 @@ install_nvm_and_node() {
     nvm install "${NODE_VERSION}"
     nvm alias default "${NODE_VERSION}"
     echo "当前 Node.js 版本: $(node -v)"
+
+    # 创建 nvm 用户组，使非 root 用户也能管理 nvm 版本
+    groupadd -r nvm 2>/dev/null || true
+    usermod -a -G nvm "${USERNAME}" 2>/dev/null || true
+    chown -R root:nvm "${NVM_DIR}"
+    chmod -R g+w "${NVM_DIR}"
+    find "${NVM_DIR}" -type d -print0 | xargs -0 -n 1 chmod g+s 2>/dev/null || true
 }
 
 # ---------- 7. npm 版本安装/更新 ----------
