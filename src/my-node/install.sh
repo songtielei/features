@@ -17,8 +17,14 @@ NPM_VERSION="${NPMVERSION:-latest}"        # 默认安装 LTS 版 npm
 PNPM_VERSION="${PNPMVERSION:-latest}"   # 默认安装最新 pnpm
 NVM_VERSION="${NVMVERSION:-latest}"     # 默认使用 nvm 主分支
 
+# 非 root 用户名（devcontainer 传入 _REMOTE_USER，例如 vscode）
+USERNAME="${USERNAME:-"${_REMOTE_USER:-root}"}"
+
 # nvm 安装目录（放在用户目录下，由 USERNAME 指定）
 NVM_DIR="${NVM_DIR:-$(eval echo ~${USERNAME})/.nvm}"
+
+# pnpm 安装目录（用户级）
+PNPM_HOME="${PNPM_HOME:-$(eval echo ~${USERNAME})/.local/share/pnpm}"
 
 # 是否更新系统级 shell rc 文件（bashrc / zshrc）
 UPDATE_RC="${UPDATE_RC:-true}"
@@ -51,7 +57,7 @@ setup_login_env() {
     cat > /etc/profile.d/00-restore-env.sh <<EOF
 export NVM_DIR="${NVM_DIR}"
 [ -s "\$NVM_DIR/nvm.sh" ] && \. "\$NVM_DIR/nvm.sh"  # 加载 nvm
-export PNPM_HOME="/usr/local/share/pnpm"
+export PNPM_HOME="${PNPM_HOME}"
 export PATH="\${PNPM_HOME}/bin:\${PATH}"
 EOF
     chmod 644 /etc/profile.d/00-restore-env.sh
@@ -67,7 +73,7 @@ updaterc() {
     local nvm_init
     nvm_init="export NVM_DIR=\"${NVM_DIR}\"
 [ -s \"\$NVM_DIR/nvm.sh\" ] && \. \"\$NVM_DIR/nvm.sh\"  # 加载 nvm
-export PNPM_HOME=\"/usr/local/share/pnpm\"
+export PNPM_HOME=\"${PNPM_HOME}\"
 export PATH=\"\${PNPM_HOME}/bin:\${PATH}\""
 
     # 系统级 bashrc
@@ -149,8 +155,8 @@ install_pnpm() {
 
     . "${NVM_DIR}/nvm.sh"
 
-    # 设置 pnpm 全局 bin 目录到系统级路径，避免 root 家目录不在 PATH 的问题
-    export PNPM_HOME="/usr/local/share/pnpm"
+    # 设置 pnpm 全局 bin 目录到用户目录
+    export PNPM_HOME="${PNPM_HOME}"
     mkdir -p "${PNPM_HOME}"
 
     echo "安装 pnpm@${PNPM_VERSION} ..."
