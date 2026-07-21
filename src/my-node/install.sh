@@ -17,11 +17,8 @@ NPM_VERSION="${NPMVERSION:-latest}"        # 默认安装 LTS 版 npm
 PNPM_VERSION="${PNPMVERSION:-latest}"   # 默认安装最新 pnpm
 NVM_VERSION="${NVMVERSION:-latest}"     # 默认使用 nvm 主分支
 
-# nvm 安装目录（系统级）
-NVM_DIR="${NVM_DIR:-/usr/local/share/nvm}"
-
-# 非 root 用户名（devcontainer 传入 _REMOTE_USER，例如 vscode）
-USERNAME="${USERNAME:-"${_REMOTE_USER:-vscode}"}"
+# nvm 安装目录（放在用户目录下，由 USERNAME 指定）
+NVM_DIR="${NVM_DIR:-$(eval echo ~${USERNAME})/.nvm}"
 
 # 是否更新系统级 shell rc 文件（bashrc / zshrc）
 UPDATE_RC="${UPDATE_RC:-true}"
@@ -51,11 +48,11 @@ trap clean_up EXIT
 # 确保登录 shell 能够继承 NVM 环境
 setup_login_env() {
     mkdir -p /etc/profile.d
-    cat > /etc/profile.d/00-restore-env.sh <<'EOF'
-export NVM_DIR="/usr/local/share/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # 加载 nvm
+    cat > /etc/profile.d/00-restore-env.sh <<EOF
+export NVM_DIR="${NVM_DIR}"
+[ -s "\$NVM_DIR/nvm.sh" ] && \. "\$NVM_DIR/nvm.sh"  # 加载 nvm
 export PNPM_HOME="/usr/local/share/pnpm"
-export PATH="${PNPM_HOME}/bin:${PATH}"
+export PATH="\${PNPM_HOME}/bin:\${PATH}"
 EOF
     chmod 644 /etc/profile.d/00-restore-env.sh
     echo "已生成 /etc/profile.d/00-restore-env.sh"
@@ -68,10 +65,10 @@ updaterc() {
     fi
 
     local nvm_init
-    nvm_init='export NVM_DIR="/usr/local/share/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # 加载 nvm
-export PNPM_HOME="/usr/local/share/pnpm"
-export PATH="${PNPM_HOME}/bin:${PATH}"'
+    nvm_init="export NVM_DIR=\"${NVM_DIR}\"
+[ -s \"\$NVM_DIR/nvm.sh\" ] && \. \"\$NVM_DIR/nvm.sh\"  # 加载 nvm
+export PNPM_HOME=\"/usr/local/share/pnpm\"
+export PATH=\"\${PNPM_HOME}/bin:\${PATH}\""
 
     # 系统级 bashrc
     if [ -f /etc/bash.bashrc ]; then
@@ -105,12 +102,12 @@ install_nvm_and_node() {
                 git -C "${NVM_DIR}" checkout "${NVM_VERSION}" ||
                 echo "警告：无法切换 nvm 到版本 ${NVM_VERSION}，使用默认分支"
         fi
-
-        # 确保目录权限正确
-        chown -R root:root "${NVM_DIR}"
     else
         echo "nvm 已安装于 ${NVM_DIR}，跳过安装步骤"
     fi
+
+    # 确保目录归目标用户所有
+    chown -R "${USERNAME}:${USERNAME}" "${NVM_DIR}"
 
     # 加载 nvm 环境
     . "${NVM_DIR}/nvm.sh"
@@ -121,10 +118,7 @@ install_nvm_and_node() {
     nvm alias default "${NODE_VERSION}"
     echo "当前 Node.js 版本: $(node -v)"
 
-    # 创建 nvm 用户组，使非 root 用户也能管理 nvm 版本
-    groupadd -r nvm 2>/dev/null || true
-    usermod -a -G nvm "${USERNAME}" 2>/dev/null || true
-    chown -R root:nvm "${NVM_DIR}"
+    # 确保 nvm 目录组可写
     chmod -R g+w "${NVM_DIR}"
     find "${NVM_DIR}" -type d -print0 | xargs -0 -n 1 chmod g+s 2>/dev/null || true
 }
