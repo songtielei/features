@@ -1,6 +1,6 @@
 {
     "id": "my-node",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "name": "Node.js (via nvm), yarn and pnpm.",
     "documentationURL": "https://github.com/devcontainers/features/tree/main/src/node",
     "description": "Installs Node.js, nvm, yarn, pnpm, and needed dependencies.",
@@ -24,8 +24,8 @@
         },
         "nvmInstallPath": {
             "type": "string",
-            "default": "/usr/local/share/nvm",
-            "description": "The path where NVM will be installed."
+            "default": "",
+            "description": "The path where NVM will be installed. If empty, defaults to ~/.nvm of the target user."
         },
         "npmVersion": {
             "type": "string",
@@ -102,9 +102,7 @@
         }
     },
     "containerEnv": {
-        "NVM_DIR": "/usr/local/share/nvm",
-        "NVM_SYMLINK_CURRENT": "true",
-        "PATH": "/usr/local/share/nvm/current/bin:${PATH}"
+        "NVM_SYMLINK_CURRENT": "true"
     },
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils"
