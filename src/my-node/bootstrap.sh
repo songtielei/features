@@ -91,6 +91,7 @@ export PATH=\"\${PNPM_HOME}/bin:\${PATH}\""
 
 
 install_nvm_and_node
-updaterc
 install_pnpm
+updaterc
+
 
