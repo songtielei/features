@@ -34,6 +34,7 @@ clean_up() {
 setup_login_env() {
     mkdir -p /etc/profile.d
     cat > /etc/profile.d/00-restore-env.sh <<EOF
+# NVM setup
 export NVM_DIR="${NVM_DIR}"
 [ -s "\$NVM_DIR/nvm.sh" ] && \. "\$NVM_DIR/nvm.sh"  # 加载 nvm
 export PNPM_HOME="${PNPM_HOME}"

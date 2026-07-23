@@ -1,13 +1,13 @@
 #!/bin/bash
 
 # nvm 安装目录（放在用户目录下，由 USERNAME 指定）
-NVM_DIR="${NVM_DIR:-$(eval echo ~${USERNAME:-vscode})/.nvm}"
+NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 NVM_REPO_URL="${NVM_REPO_URL:-https://gitee.com/songtielei/nvm}"
 NODE_VERSION="${VERSION:-v22.13}"          # 默认安装 LTS 版 Node
 
 PNPMVERSION="${PNPMVERSION:-}"          # pnpm 版本
 # pnpm 安装目录（用户级）
-PNPM_HOME="${PNPM_HOME:-$(eval echo ~${USERNAME})/.local/share/pnpm}"
+PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
 
 
 echo "安装 Node.js 版本: ${NODE_VERSION} ..."
@@ -61,9 +61,9 @@ install_pnpm() {
 }
 
 updaterc() {
-    if [ "$UPDATE_RC" != "true" ]; then
-        return 0
-    fi
+    # if [ "$UPDATE_RC" != "true" ]; then
+    #     return 0
+    # fi
 
     local nvm_init
     nvm_init="export NVM_DIR=\"${NVM_DIR}\"
@@ -71,20 +71,28 @@ updaterc() {
 export PNPM_HOME=\"${PNPM_HOME}\"
 export PATH=\"\${PNPM_HOME}/bin:\${PATH}\""
 
-    # 系统级 bashrc
-    if [ -f /etc/bash.bashrc ]; then
-        if ! grep -q "NVM_DIR" /etc/bash.bashrc 2>/dev/null; then
-            printf '\n# NVM setup\n%s\n' "$nvm_init" >> /etc/bash.bashrc
-            echo "已更新 /etc/bash.bashrc"
+    # 用户级 bashrc
+    local bashrc="$HOME/.bashrc"
+    if [ -f "$bashrc" ]; then
+        if ! grep -q "NVM setup" "$bashrc" 2>/dev/null; then
+            printf '\n# NVM setup\n%s\n' "$nvm_init" >> "$bashrc"
+            echo "已更新 $bashrc"
         fi
+    else
+        # printf '# NVM setup\n%s\n' "$nvm_init" > "$bashrc"
+        echo "没有文件 $bashrc"
     fi
 
-    # 系统级 zshrc（如果存在）
-    if [ -f /etc/zsh/zshrc ]; then
-        if ! grep -q "NVM_DIR" /etc/zsh/zshrc 2>/dev/null; then
-            printf '\n# NVM setup\n%s\n' "$nvm_init" >> /etc/zsh/zshrc
-            echo "已更新 /etc/zsh/zshrc"
+    # 用户级 zshrc
+    local zshrc="$HOME/.zshrc"
+    if [ -f "$zshrc" ]; then
+        if ! grep -q "NVM setup" "$zshrc" 2>/dev/null; then
+            printf '\n# NVM setup\n%s\n' "$nvm_init" >> "$zshrc"
+            echo "已更新 $zshrc"
         fi
+    else
+        # printf '# NVM setup\n%s\n' "$nvm_init" > "$zshrc"
+        echo "没有文件 $zshrc"
     fi
 }
 
