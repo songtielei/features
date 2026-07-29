@@ -94,19 +94,15 @@ updaterc() {
 
 # Create symlink for current version and set default
 add_symlink() {
-    local uv_python_path
-    uv_python_path=$(uv python find "${PYTHON_VERSION}")
-    # Create version symlink so that ${PYTHON_INSTALL_PATH}/${version} points to the actual uv directory
-    local uv_install_dir
-    uv_install_dir=$(dirname "$(dirname "${uv_python_path}")")
-
+    local version="$1"
+    local install_path="${PYTHON_INSTALL_PATH}/${version}"
     local current_path="${PYTHON_INSTALL_PATH}/current"
-    echo "(*) Setting current Python version to ${uv_install_dir} at ${current_path}"
+    echo "(*) Setting current Python version to ${install_path} at ${current_path}"
     if [ ! -d "${current_path}" ]; then
-        ln -s -r "${uv_install_dir}" "${current_path}"
+        ln -s -r "${install_path}" "${current_path}"
     elif [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
         rm -f "${current_path}"
-        ln -s -r "${uv_install_dir}" "${current_path}"
+        ln -s -r "${install_path}" "${current_path}"
     fi
 }
 
@@ -152,29 +148,29 @@ install_using_uv() {
     echo "(*) Python ${version} installed at ${uv_python_path}"
 
 #     # Create symlink structure to match devcontainer conventions
-#     mkdir -p "${install_path}/bin"
-#     local uv_install_dir
-#     uv_install_dir=$(dirname "$(dirname "${uv_python_path}")")
+    mkdir -p "${install_path}/bin"
+    local uv_install_dir
+    uv_install_dir=$(dirname "$(dirname "${uv_python_path}")")
 
-#     # Symlink common binaries
-#     for bin in python3 python pip3 pip idle3 idle pydoc3 pydoc python3-config python-config; do
-#         if [ -f "${uv_install_dir}/bin/${bin}" ]; then
-#             ln -sf "${uv_install_dir}/bin/${bin}" "${install_path}/bin/${bin}"
-#         fi
-#     done
-#     # Ensure python -> python3 symlink
-#     if [ ! -f "${install_path}/bin/python" ]; then
-#         ln -sf "${install_path}/bin/python3" "${install_path}/bin/python"
-#     fi
-#     # Ensure pip3 -> python3 -m pip fallback
-#     if [ ! -f "${install_path}/bin/pip3" ]; then
-#         cat > "${install_path}/bin/pip3" << 'EOF'
-# #!/usr/bin/env bash
-# exec python3 -m pip "$@"
-# EOF
-#         chmod +x "${install_path}/bin/pip3"
-#         ln -sf "${install_path}/bin/pip3" "${install_path}/bin/pip"
-#     fi
+    # Symlink common binaries
+    for bin in python3 python pip3 pip idle3 idle pydoc3 pydoc python3-config python-config; do
+        if [ -f "${uv_install_dir}/bin/${bin}" ]; then
+            ln -sf "${uv_install_dir}/bin/${bin}" "${install_path}/bin/${bin}"
+        fi
+    done
+    # Ensure python -> python3 symlink
+    if [ ! -f "${install_path}/bin/python" ]; then
+        ln -sf "${install_path}/bin/python3" "${install_path}/bin/python"
+    fi
+    # Ensure pip3 -> python3 -m pip fallback
+    if [ ! -f "${install_path}/bin/pip3" ]; then
+        cat > "${install_path}/bin/pip3" << 'EOF'
+#!/usr/bin/env bash
+exec python3 -m pip "$@"
+EOF
+        chmod +x "${install_path}/bin/pip3"
+        ln -sf "${install_path}/bin/pip3" "${install_path}/bin/pip"
+    fi
 }
 
 # -------------------------------
@@ -193,7 +189,7 @@ if [ "${PYTHON_VERSION}" == "none" ]; then
 fi
 install_using_uv "${PYTHON_VERSION}"
 # Set current symlink
-add_symlink
+add_symlink "${PYTHON_VERSION}"
 
 # Install additional versions (if any) without overriding default
 if [ -n "${ADDITIONAL_VERSIONS}" ]; then
@@ -201,6 +197,7 @@ if [ -n "${ADDITIONAL_VERSIONS}" ]; then
     IFS=","
     for extra_version in ${ADDITIONAL_VERSIONS}; do
         install_using_uv "${extra_version}"
+        # 不要对额外版本调用 add_symlink
     done
     IFS=$OLDIFS
 fi
