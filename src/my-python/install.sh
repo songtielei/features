@@ -219,6 +219,31 @@ updaterc "export PIPX_DEFAULT_PYTHON=\"${PYTHON_INSTALL_PATH}/current/bin/python
 updaterc "if [[ \"\${PATH}\" != *\"${PYTHON_INSTALL_PATH}/current/bin\"* ]]; then export PATH=\"${PYTHON_INSTALL_PATH}/current/bin:\${PATH}\"; fi"
 updaterc "if [[ \"\${PATH}\" != *\"${PIPX_BIN_DIR}\"* ]]; then export PATH=\"\${PATH}:${PIPX_BIN_DIR}\"; fi"
 
+# -------------------------------
+# 4.5 Create system-level symlinks for default python
+# -------------------------------
+SYSTEM_BIN="/usr/local/bin"
+DEFAULT_PYTHON="${PYTHON_INSTALL_PATH}/current/bin/python3"
+DEFAULT_PIP="${PYTHON_INSTALL_PATH}/current/bin/pip3"
+
+# 创建 python 链接（若不存在或需要强制覆盖）
+if [ ! -e "${SYSTEM_BIN}/python" ] || [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
+    echo "(*) Linking default Python to ${SYSTEM_BIN}/python"
+    ln -sf "${DEFAULT_PYTHON}" "${SYSTEM_BIN}/python"
+fi
+
+# 创建 python3 链接
+if [ ! -e "${SYSTEM_BIN}/python3" ] || [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
+    ln -sf "${DEFAULT_PYTHON}" "${SYSTEM_BIN}/python3"
+fi
+
+# 创建 pip 链接
+if [ ! -e "${SYSTEM_BIN}/pip" ] || [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
+    ln -sf "${DEFAULT_PIP}" "${SYSTEM_BIN}/pip"
+fi
+
+# 确保 /usr/local/bin 在 PATH 前面（可选）
+updaterc 'export PATH="/usr/local/bin:${PATH}"'
 
 # -------------------------------
 # 5. Install Python tools via pipx
