@@ -18,7 +18,7 @@ PNPM_VERSION="${PNPMVERSION:-latest}"   # 默认安装最新 pnpm
 NVM_VERSION="${NVMVERSION:-latest}"     # 默认使用 nvm 主分支
 
 # 非 root 用户名（devcontainer 传入 _REMOTE_USER，例如 vscode）
-USERNAME="${USERNAME:-"${_REMOTE_USER:-vscode}"}"
+USERNAME="${USERNAME:-"vscode"}"
 NVM_DIR="${NVM_DIR:-$(eval echo ~${USERNAME:-vscode})/.nvm}"
 PNPM_HOME="${PNPM_HOME:-$(eval echo ~${USERNAME})/.local/share/pnpm}"
 
