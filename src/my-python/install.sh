@@ -12,7 +12,7 @@ set -e
 
 # User inputs from devcontainer-feature.json
 PYTHON_VERSION="${VERSION:-"3.14.6"}"
-USERNAME="${USERNAME:-"${_REMOTE_USER:-"vscode"}"}"
+USERNAME="${USERNAME:-"vscode"}"
 INSTALL_PYTHON_TOOLS="${INSTALLTOOLS:-"true"}"
 # Default tools to install via pipx (can be overridden by TOOLSTOINSTALL)
 TOOLSTOINSTALL="${TOOLSTOINSTALL:-flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pytest}"
@@ -42,6 +42,7 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 BOOTSTRAP_SCRIPT="$(pwd)/bootstrap.sh"
+echo "Running bootstrap script as user: $USERNAME"
 su - "$USERNAME" -c "bash '${BOOTSTRAP_SCRIPT}' '${PYTHON_VERSION}' '${INSTALL_PYTHON_TOOLS}' '${TOOLSTOINSTALL}'"
 
 echo "Done!"
