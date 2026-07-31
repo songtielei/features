@@ -53,7 +53,7 @@ if [ "${PYTHON_VERSION}" == "none" ]; then
     exit 0
 fi
 
-uv venv ~/.venv. --python "${PYTHON_VERSION}" --force
+uv venv ~/.venv --python "${PYTHON_VERSION}" --force
 
 # Update rc files
 # Shell RC 文件（RC 全称 Run Commands）是 Shell 的启动配置文件。

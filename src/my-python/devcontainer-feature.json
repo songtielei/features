@@ -1,6 +1,6 @@
 {
   "id": "my-python",
-  "version": "2.0.10",
+  "version": "2.0.11",
   "name": "Python",
   "documentationURL": "https://github.com/devcontainers/features/tree/main/src/python",
   "description": "Installs the provided version of Python via uv, as well as PIPX, and other common Python utilities. JupyterLab is conditionally installed with the python feature.",
