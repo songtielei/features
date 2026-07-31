@@ -6,269 +6,42 @@
 #
 # Optimized version for devcontainer-feature "python" using uv and pipx.
 # Assumes base image already has pipx installed.
-# Python versions are installed via uv (pre-built binaries).
-# PIPX_DEFAULT_PYTHON and PIPX_HOME are set globally.
+
 
 set -e
 
-# -------------------------------
-# 1. Configuration & environment
-# -------------------------------
-
 # User inputs from devcontainer-feature.json
 PYTHON_VERSION="${VERSION:-"3.14.6"}"
+USERNAME="${USERNAME:-"${_REMOTE_USER:-"vscode"}"}"
 INSTALL_PYTHON_TOOLS="${INSTALLTOOLS:-"true"}"
-PYTHON_INSTALL_PATH="${INSTALLPATH:-"/usr/local/share/uv-python"}"
-OVERRIDE_DEFAULT_VERSION="${OVERRIDEDEFAULTVERSION:-"true"}"
-USERNAME="${USERNAME:-"${_REMOTE_USER:-"automatic"}"}"
-UPDATE_RC="${UPDATE_RC:-"true"}"
-ADDITIONAL_VERSIONS="${ADDITIONALVERSIONS:-""}"
+# Default tools to install via pipx (can be overridden by TOOLSTOINSTALL)
+TOOLSTOINSTALL="${TOOLSTOINSTALL:-flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pytest}"
+
 
 # Local archive directory for offline Python installation
 # If set, the script will look for pre-downloaded python-build-standalone tarballs
 # matching the pattern: cpython-<version>+<date>-<triplet>-install_only_stripped.tar.gz
 # UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR:-"file://$(pwd)/"}"
-export UV_PYTHON_INSTALL_DIR="${PYTHON_INSTALL_PATH}"
 export UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR:-"https://registry.npmmirror.com/-/binary/python-build-standalone"}"
-
-# Default tools to install via pipx (can be overridden by TOOLSTOINSTALL)
-IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL:-flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest}"
 
 # Use Tsinghua PyPI mirror to speed up installs (can be overridden by user)
 export PIP_INDEX_URL="${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 export PIP_TRUSTED_HOST="${PIP_TRUSTED_HOST:-pypi.tuna.tsinghua.edu.cn}"
-# Set default pipx locations
-export PIPX_HOME="${PIPX_HOME:-"/usr/local/py-utils"}"
-export PIPX_BIN_DIR="${PIPX_HOME}/bin"
-export PIPX_DEFAULT_PYTHON=""  # Will be set after Python installation
-# pipx installs to PIPX_BIN_DIR, ensure it's on PATH for subsequent uv calls
-export PATH="${PIPX_BIN_DIR}:${PATH}"
 
-# -------------------------------
-# 2. Helper functions
-# -------------------------------
+# 写入全局环境变量（新加入）
+cat > /etc/profile.d/python-mirrors.sh <<EOF
+export UV_PYTHON_INSTALL_MIRROR="${UV_PYTHON_INSTALL_MIRROR}"
+export PIP_INDEX_URL="${PIP_INDEX_URL}"
+export PIP_TRUSTED_HOST="${PIP_TRUSTED_HOST}"
+EOF
+chmod 644 /etc/profile.d/python-mirrors.sh
 
 # Ensure script is run as root
 if [ "$(id -u)" -ne 0 ]; then
     echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
     exit 1
 fi
-
-# Determine the non-root user
-if [ "${USERNAME}" = "auto" ] || [ "${USERNAME}" = "automatic" ]; then
-    USERNAME=""
-    POSSIBLE_USERS=("vscode" "node" "codespace" "$(awk -v val=1000 -F ":" '$3==val{print $1}' /etc/passwd)")
-    for CURRENT_USER in "${POSSIBLE_USERS[@]}"; do
-        if id -u "${CURRENT_USER}" > /dev/null 2>&1; then
-            USERNAME="${CURRENT_USER}"
-            break
-        fi
-    done
-    [ -z "${USERNAME}" ] && USERNAME="root"
-elif [ "${USERNAME}" = "none" ] || ! id -u "${USERNAME}" > /dev/null 2>&1; then
-    USERNAME="root"
-fi
-
-# Update shell rc files with new environment variables
-updaterc() {
-    local _bashrc _zshrc
-    if [ "${UPDATE_RC}" = "true" ]; then
-        if [ -f "/etc/bash.bashrc" ]; then
-            _bashrc="/etc/bash.bashrc"
-        elif [ -f "/etc/bashrc" ]; then
-            _bashrc="/etc/bashrc"
-        fi
-        if [ -f "/etc/zsh/zshrc" ]; then
-            _zshrc="/etc/zsh/zshrc"
-        elif [ -f "/etc/zshrc" ]; then
-            _zshrc="/etc/zshrc"
-        fi
-        if [ -n "${_bashrc}" ] && ! grep -qF "$1" "${_bashrc}"; then
-            echo -e "$1" >> "${_bashrc}"
-        fi
-        if [ -n "${_zshrc}" ] && ! grep -qF "$1" "${_zshrc}"; then
-            echo -e "$1" >> "${_zshrc}"
-        fi
-    fi
-}
-
-# Create symlink for current version and set default
-add_symlink() {
-    local version="$1"
-    local install_path="${PYTHON_INSTALL_PATH}/${version}"
-    local current_path="${PYTHON_INSTALL_PATH}/current"
-    echo "(*) Setting current Python version to ${install_path} at ${current_path}"
-    if [ ! -d "${current_path}" ]; then
-        ln -s -r "${install_path}" "${current_path}"
-    elif [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
-        rm -f "${current_path}"
-        ln -s -r "${install_path}" "${current_path}"
-    fi
-}
-
-# Execute command as the non-root user if needed
-sudo_if() {
-    if [ "$(id -u)" -eq 0 ] && [ "${USERNAME}" != "root" ]; then
-        su - "${USERNAME}" -c "$*"
-    else
-        "$@"
-    fi
-}
-
-# -------------------------------
-# 3. Install Python using uv
-# -------------------------------
-
-install_using_uv() {
-
-    local version="$1"
-    local install_path="${PYTHON_INSTALL_PATH}/${version}"
-    if [ -d "${install_path}" ]; then
-        echo "(!) Python version ${version} already exists at ${install_path}"
-        return
-    fi
-
-    echo "(*) Installing Python ${version} using uv..."
-
-    # Ensure uv is available (base image has pipx)
-    if ! command -v uv >/dev/null 2>&1; then
-        echo "(*) Installing uv via pipx..."
-        pipx install uv
-    fi
-    # Download and install Python (pre-built binaries)
-    echo "(*) Downloading and installing Python ${version}..."
-    uv python install --no-bin "${version}"
-
-    local uv_python_path
-    uv_python_path=$(uv python find "${version}")
-    if [ -z "${uv_python_path}" ] || [ ! -f "${uv_python_path}" ]; then
-        echo "(!) Failed to locate Python ${version} installed by uv"
-        exit 1
-    fi
-    echo "(*) Python ${version} installed at ${uv_python_path}"
-
-#     # Create symlink structure to match devcontainer conventions
-    mkdir -p "${install_path}/bin"
-    local uv_install_dir
-    uv_install_dir=$(dirname "$(dirname "${uv_python_path}")")
-
-    # Symlink common binaries
-    for bin in python3 python pip3 pip idle3 idle pydoc3 pydoc python3-config python-config; do
-        if [ -f "${uv_install_dir}/bin/${bin}" ]; then
-            ln -sf "${uv_install_dir}/bin/${bin}" "${install_path}/bin/${bin}"
-        fi
-    done
-    # Ensure python -> python3 symlink
-    if [ ! -f "${install_path}/bin/python" ]; then
-        ln -sf "${install_path}/bin/python3" "${install_path}/bin/python"
-    fi
-    # Ensure pip3 -> python3 -m pip fallback
-    if [ ! -f "${install_path}/bin/pip3" ]; then
-        cat > "${install_path}/bin/pip3" << 'EOF'
-#!/usr/bin/env bash
-exec python3 -m pip "$@"
-EOF
-        chmod +x "${install_path}/bin/pip3"
-        ln -sf "${install_path}/bin/pip3" "${install_path}/bin/pip"
-    fi
-}
-
-# -------------------------------
-# 4. Main installation steps
-# -------------------------------
-
-# Create the Python install directory and set group ownership
-mkdir -p "${PYTHON_INSTALL_PATH}"
-groupadd -r python 2>/dev/null || true
-usermod -a -G python "${USERNAME}"
-
-# Install the primary Python version
-if [ "${PYTHON_VERSION}" == "none" ]; then
-    echo "(!) Skipping Python installation because VERSION=none"
-    exit 0
-fi
-install_using_uv "${PYTHON_VERSION}"
-# Set current symlink
-add_symlink "${PYTHON_VERSION}"
-
-# Install additional versions (if any) without overriding default
-if [ -n "${ADDITIONAL_VERSIONS}" ]; then
-    OLDIFS=$IFS
-    IFS=","
-    for extra_version in ${ADDITIONAL_VERSIONS}; do
-        install_using_uv "${extra_version}"
-        # 不要对额外版本调用 add_symlink
-    done
-    IFS=$OLDIFS
-fi
-
-# Set proper permissions
-chown -R "${USERNAME}:python" "${PYTHON_INSTALL_PATH}"
-chmod -R g+r+w "${PYTHON_INSTALL_PATH}"
-find "${PYTHON_INSTALL_PATH}" -type d -print0 | xargs -0 -n 1 chmod g+s
-
-# Update rc files
-# Shell RC 文件（RC 全称 Run Commands）是 Shell 的启动配置文件。
-# .bashrc：每次打开新的交互式终端（比如新建一个标签页）都会执行。
-# .bash_profile（或 .profile）：仅在登录 Shell 时执行（比如通过 SSH 远程连接，或 macOS 打开终端时的首次启动）。
-
-updaterc "export PYTHON_PATH=\"${PYTHON_INSTALL_PATH}/current\""
-updaterc "export PIPX_HOME=\"${PIPX_HOME}\""
-updaterc "export PIPX_BIN_DIR=\"${PIPX_BIN_DIR}\""
-updaterc "export PIPX_DEFAULT_PYTHON=\"${PYTHON_INSTALL_PATH}/current/bin/python3\""
-updaterc "if [[ \"\${PATH}\" != *\"${PYTHON_INSTALL_PATH}/current/bin\"* ]]; then export PATH=\"${PYTHON_INSTALL_PATH}/current/bin:\${PATH}\"; fi"
-updaterc "if [[ \"\${PATH}\" != *\"${PIPX_BIN_DIR}\"* ]]; then export PATH=\"\${PATH}:${PIPX_BIN_DIR}\"; fi"
-
-# -------------------------------
-# 4.5 Create system-level symlinks for default python
-# -------------------------------
-SYSTEM_BIN="/usr/local/bin"
-DEFAULT_PYTHON="${PYTHON_INSTALL_PATH}/current/bin/python3"
-DEFAULT_PIP="${PYTHON_INSTALL_PATH}/current/bin/pip3"
-
-# 创建 python 链接（若不存在或需要强制覆盖）
-if [ ! -e "${SYSTEM_BIN}/python" ] || [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
-    echo "(*) Linking default Python to ${SYSTEM_BIN}/python"
-    ln -sf "${DEFAULT_PYTHON}" "${SYSTEM_BIN}/python"
-fi
-
-# 创建 python3 链接
-if [ ! -e "${SYSTEM_BIN}/python3" ] || [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
-    ln -sf "${DEFAULT_PYTHON}" "${SYSTEM_BIN}/python3"
-fi
-
-# 创建 pip 链接
-if [ ! -e "${SYSTEM_BIN}/pip" ] || [ "${OVERRIDE_DEFAULT_VERSION}" = "true" ]; then
-    ln -sf "${DEFAULT_PIP}" "${SYSTEM_BIN}/pip"
-fi
-
-# 确保 /usr/local/bin 在 PATH 前面（可选）
-updaterc 'export PATH="/usr/local/bin:${PATH}"'
-
-# -------------------------------
-# 5. Install Python tools via pipx
-# -------------------------------
-
-if [ "${INSTALL_PYTHON_TOOLS}" = "true" ]; then
-    echo "(*) Installing Python tools via pipx..."
-    # Ensure pipx group and directories
-    groupadd -r pipx 2>/dev/null || true
-    usermod -a -G pipx "${USERNAME}"
-    mkdir -p "${PIPX_BIN_DIR}"
-    chown -R "${USERNAME}:pipx" "${PIPX_HOME}"
-    chmod -R g+r+w "${PIPX_HOME}"
-    find "${PIPX_HOME}" -type d -print0 | xargs -0 -n 1 chmod g+s
-
-    # Install each tool (skip if already installed)
-    for util in "${DEFAULT_UTILS[@]}"; do
-        if ! command -v "${util}" >/dev/null 2>&1; then
-            echo "Installing ${util}..."
-            pipx install --system-site-packages --pip-args '--no-cache-dir --force-reinstall' "${util}"
-        else
-            echo "${util} already installed. Skipping."
-        fi
-    done
-fi
-
+BOOTSTRAP_SCRIPT="$(pwd)/bootstrap.sh"
+su - "$USERNAME" -c "bash '${BOOTSTRAP_SCRIPT}' '${PYTHON_VERSION}' '${INSTALL_PYTHON_TOOLS}' '${TOOLSTOINSTALL}'"
 
 echo "Done!"

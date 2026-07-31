@@ -1,6 +1,6 @@
 {
   "id": "my-python",
-  "version": "2.0.8",
+  "version": "2.0.9",
   "name": "Python",
   "documentationURL": "https://github.com/devcontainers/features/tree/main/src/python",
   "description": "Installs the provided version of Python via uv, as well as PIPX, and other common Python utilities. JupyterLab is conditionally installed with the python feature.",
@@ -31,11 +31,6 @@
       "type": "string",
       "default": "flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest,pylint",
       "description": "Comma-separated list of tools to install when 'installTools' is true. Defaults to a set of common Python tools like pylint."
-    },
-    "installPath": {
-      "type": "string",
-      "default": "/usr/local/share/uv-python",
-      "description": "The path where python will be installed."
     }
   },
   "customizations": {
