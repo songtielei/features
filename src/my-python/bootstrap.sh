@@ -23,6 +23,8 @@ updaterc() {
     if [ -f "~/.zshrc" ]; then
         _zshrc="~/.zshrc"
     fi
+    echo "bashrc: ${_bashrc:-"not found"}, zshrc: ${_zshrc:-"not found"}"
+    echo "Updating shell rc files with: $1"
     if [ -n "${_bashrc}" ] && ! grep -qF "$1" "${_bashrc}"; then
         echo -e "$1" >> "${_bashrc}"
     fi
