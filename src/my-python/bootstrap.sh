@@ -14,14 +14,15 @@ INSTALL_PYTHON_TOOLS=$2
 TOOLSTOINSTALL=$3
 IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL}"
 
+echo "bootstrapping for $HOME"
 # Update shell rc files with new environment variables
 updaterc() {
     local _bashrc _zshrc
-    if [ -f "~/.bashrc" ]; then
-        _bashrc="~/.bashrc"
+    if [ -f "$HOME/.bashrc" ]; then
+        _bashrc="$HOME/.bashrc"
     fi
-    if [ -f "~/.zshrc" ]; then
-        _zshrc="~/.zshrc"
+    if [ -f "$HOME/.zshrc" ]; then
+        _zshrc="$HOME/.zshrc"
     fi
     echo "bashrc: ${_bashrc:-"not found"}, zshrc: ${_zshrc:-"not found"}"
     echo "Updating shell rc files with: $1"
