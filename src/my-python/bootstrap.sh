@@ -50,14 +50,14 @@ if [ "${PYTHON_VERSION}" == "none" ]; then
     exit 0
 fi
 
-uv venv ~/.venv --python "${PYTHON_VERSION}" --force
+uv venv $HOME/.venv --python "${PYTHON_VERSION}" --force
 
 # Update rc files
 # Shell RC 文件（RC 全称 Run Commands）是 Shell 的启动配置文件。
 # .bashrc：每次打开新的交互式终端（比如新建一个标签页）都会执行。
 # .bash_profile（或 .profile）：仅在登录 Shell 时执行（比如通过 SSH 远程连接，或 macOS 打开终端时的首次启动）。
-updaterc "export VIRTUAL_ENV=~/.venv"
-updaterc "export UV_PROJECT_ENVIRONMENT=~/.venv"
+updaterc "export VIRTUAL_ENV=$HOME/.venv"
+updaterc "export UV_PROJECT_ENVIRONMENT=$HOME/.venv"
 
 # -------------------------------
 # 5. Install Python tools via pipx
