@@ -18,15 +18,11 @@ IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL}"
 updaterc() {
     local _bashrc _zshrc
     if [ "${UPDATE_RC}" = "true" ]; then
-        if [ -f "/etc/bash.bashrc" ]; then
-            _bashrc="/etc/bash.bashrc"
-        elif [ -f "/etc/bashrc" ]; then
-            _bashrc="/etc/bashrc"
+        if [ -f "~/.bashrc" ]; then
+            _bashrc="~/.bashrc"
         fi
-        if [ -f "/etc/zsh/zshrc" ]; then
-            _zshrc="/etc/zsh/zshrc"
-        elif [ -f "/etc/zshrc" ]; then
-            _zshrc="/etc/zshrc"
+        if [ -f "~/.zshrc" ]; then
+            _zshrc="~/.zshrc"
         fi
         if [ -n "${_bashrc}" ] && ! grep -qF "$1" "${_bashrc}"; then
             echo -e "$1" >> "${_bashrc}"
