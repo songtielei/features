@@ -17,19 +17,17 @@ IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL}"
 # Update shell rc files with new environment variables
 updaterc() {
     local _bashrc _zshrc
-    if [ "${UPDATE_RC}" = "true" ]; then
-        if [ -f "~/.bashrc" ]; then
-            _bashrc="~/.bashrc"
-        fi
-        if [ -f "~/.zshrc" ]; then
-            _zshrc="~/.zshrc"
-        fi
-        if [ -n "${_bashrc}" ] && ! grep -qF "$1" "${_bashrc}"; then
-            echo -e "$1" >> "${_bashrc}"
-        fi
-        if [ -n "${_zshrc}" ] && ! grep -qF "$1" "${_zshrc}"; then
-            echo -e "$1" >> "${_zshrc}"
-        fi
+    if [ -f "~/.bashrc" ]; then
+        _bashrc="~/.bashrc"
+    fi
+    if [ -f "~/.zshrc" ]; then
+        _zshrc="~/.zshrc"
+    fi
+    if [ -n "${_bashrc}" ] && ! grep -qF "$1" "${_bashrc}"; then
+        echo -e "$1" >> "${_bashrc}"
+    fi
+    if [ -n "${_zshrc}" ] && ! grep -qF "$1" "${_zshrc}"; then
+        echo -e "$1" >> "${_zshrc}"
     fi
 }
 
