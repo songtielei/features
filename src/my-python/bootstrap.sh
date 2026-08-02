@@ -58,6 +58,7 @@ uv venv $HOME/.venv --python "${PYTHON_VERSION}" --force
 # .bash_profile（或 .profile）：仅在登录 Shell 时执行（比如通过 SSH 远程连接，或 macOS 打开终端时的首次启动）。
 updaterc "export VIRTUAL_ENV=$HOME/.venv"
 updaterc "export UV_PROJECT_ENVIRONMENT=$HOME/.venv"
+updaterc "source $HOME/.venv/bin/activate"
 
 # -------------------------------
 # 5. Install Python tools via pipx
