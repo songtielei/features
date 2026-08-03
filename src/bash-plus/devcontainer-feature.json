@@ -1,6 +1,6 @@
 {
     "id": "bash-plus",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "name": "Bash Plus",
     "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/bash-plus",
     "description": "Enhanced Bash development environment",
