@@ -37,7 +37,7 @@ updaterc() {
 # -------------------------------
 # 4. Main installation steps
 # -------------------------------
-
+pipx install --include-deps ansible==12.3.0
 pipx install uv
 pipx ensurepath
 # 立即修正当前 PATH
