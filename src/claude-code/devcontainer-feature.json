@@ -1,6 +1,6 @@
 {
     "id": "claude-code",
-    "version": "2.0.11",
+    "version": "2.0.12",
     "name": "claude-code",
     "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/claude-code",
     "description": "Claude Code is an agentic coding tool that lives in your terminal",
