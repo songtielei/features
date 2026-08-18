@@ -27,6 +27,8 @@ echo "Installing Claude Code via pnpm..."
 # 查看全局安装的包路径
 # pnpm root -g
 CI=true pnpm install -g "$PACKAGE" --include=optional
+INSTALL_DIR=$(pnpm list -g --depth=0 --json | grep -A 5 '"@anthropic-ai/claude-code"' | grep '"path"' | head -1 | sed -E 's/.*"path": "([^"]+)
+node "$INSTALL_DIR/install.cjs"
 
 # Set up launcher and shell integration (pass target if provided)
 echo "Setting up Claude Code..."
