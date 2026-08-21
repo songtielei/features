@@ -56,6 +56,7 @@ install_pnpm() {
     # 将 PNPM_HOME/bin 加入当前会话 PATH
     export PATH="${PNPM_HOME}/bin:${PATH}"
     pnpm config set registry https://registry.npmmirror.com/
+    pnpm config set store-dir "${PNPM_HOME}/store"
     echo "当前 pnpm 版本: $(pnpm -v)"
 
 }

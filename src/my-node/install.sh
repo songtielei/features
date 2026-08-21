@@ -31,27 +31,13 @@ clean_up() {
     rm -rf /var/lib/apt/lists/*
 }
 
-setup_login_env() {
-    mkdir -p /etc/profile.d
-    cat > /etc/profile.d/00-restore-env.sh <<EOF
-# NVM setup
-export NVM_DIR="${NVM_DIR}"
-[ -s "\$NVM_DIR/nvm.sh" ] && \. "\$NVM_DIR/nvm.sh"  # 加载 nvm
-export PNPM_HOME="${PNPM_HOME}"
-export PATH="\${PNPM_HOME}/bin:\${PATH}"
-EOF
-    chmod 644 /etc/profile.d/00-restore-env.sh
-    echo "已生成 /etc/profile.d/00-restore-env.sh"
-}
-
-
 # ---------- 2. 运行前条件检查 ----------
 if [ "$(id -u)" -ne 0 ]; then
     echo "错误：此脚本必须以 root 用户执行。" >&2
     exit 1
 fi
 BOOTSTRAP_SCRIPT="$(pwd)/bootstrap.sh"
-su - "$USERNAME" -c "bash '${BOOTSTRAP_SCRIPT}' '${VERSION}' '${USERNAME}'"
+su - "$USERNAME" -c "bash '${BOOTSTRAP_SCRIPT}' '${VERSION}'"
 
 # ---------- 3. 清理函数 ----------
 
@@ -75,10 +61,6 @@ trap clean_up EXIT
 
 # ---------- 可选：Yarn 安装（Debian apt）----------
 
-
-setup_login_env
-source /etc/profile.d/00-restore-env.sh
-
 # ---------- 9. 结束清理与权限修正 ----------
 echo "执行清理与权限修正..."
 # . "${NVM_DIR}/nvm.sh"
@@ -94,5 +76,5 @@ echo "  Node:  $(node -v)"
 echo "  npm:   $(npm -v)"
 echo "  pnpm:  $(pnpm -v 2>/dev/null || echo '未安装')"
 echo "======================================="
-echo "请重新登录或执行 source /etc/profile.d/00-restore-env.sh 使环境生效"
+
 
