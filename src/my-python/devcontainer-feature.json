@@ -1,9 +1,9 @@
 {
   "id": "my-python",
-  "version": "2.0.18",
-  "name": "Python",
-  "documentationURL": "https://github.com/devcontainers/features/tree/main/src/python",
-  "description": "Installs the provided version of Python via uv, as well as PIPX, and other common Python utilities. JupyterLab is conditionally installed with the python feature.",
+  "version": "2.0.20",
+  "name": "Python (via uv)",
+  "documentationURL": "https://github.com/songtielei/xproject/tree/main/src/my-python",
+  "description": "Installs Python with uv, pipx, Ansible, and optional Python development tools.",
   "options": {
     "version": {
       "type": "string",
@@ -31,6 +31,26 @@
       "type": "string",
       "default": "flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest,pylint",
       "description": "Comma-separated list of tools to install when 'installTools' is true. Defaults to a set of common Python tools like pylint."
+    },
+    "username": {
+      "type": "string",
+      "default": "vscode",
+      "description": "The user account where Python and its tools are configured."
+    },
+    "uvPythonInstallMirror": {
+      "type": "string",
+      "default": "https://registry.npmmirror.com/-/binary/python-build-standalone",
+      "description": "Mirror URL used by uv to download Python builds."
+    },
+    "pipIndexUrl": {
+      "type": "string",
+      "default": "https://pypi.tuna.tsinghua.edu.cn/simple",
+      "description": "Package index URL used by pip and pipx."
+    },
+    "pipTrustedHost": {
+      "type": "string",
+      "default": "pypi.tuna.tsinghua.edu.cn",
+      "description": "Trusted host used by pip and pipx."
     }
   },
   "customizations": {
@@ -41,12 +61,6 @@
         "ms-python.autopep8"
       ],
       "settings": {
-        "github.copilot.chat.codeGeneration.instructions": [
-          {
-            "text": "This dev container includes `python3` and `pip3` pre-installed and available on the `PATH`, along with the Python language extensions for Python development."
-          }
-        ],
-        "python.defaultInterpreterPath": "/usr/local/python/current/bin/python",
         "[python]": {
           "editor.defaultFormatter": "ms-python.autopep8"
         }
