@@ -12,6 +12,8 @@ set -e
 PYTHON_VERSION=$1
 INSTALL_PYTHON_TOOLS=$2
 TOOLSTOINSTALL=$3
+# Ansible 版本由 install.sh 以 env 前缀穿透传入;未传入(手工执行)时默认与 json ansibleVersion 一致
+ANSIBLE_VERSION="${ANSIBLE_VERSION:-12.3.0}"
 IFS="," read -r -a DEFAULT_UTILS <<< "${TOOLSTOINSTALL}"
 
 echo "bootstrapping for $HOME"
@@ -37,7 +39,7 @@ updaterc() {
 # -------------------------------
 # 4. Main installation steps
 # -------------------------------
-pipx install --include-deps ansible==12.3.0
+pipx install --include-deps "ansible==${ANSIBLE_VERSION}"
 pipx install uv
 pipx ensurepath
 # 立即修正当前 PATH

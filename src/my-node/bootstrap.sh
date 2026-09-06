@@ -1,12 +1,16 @@
 #!/bin/bash
 
-# nvm 安装目录（放在用户目录下，由 USERNAME 指定）
-NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-NVM_REPO_URL="${NVM_REPO_URL:-https://gitee.com/songtielei/nvm}"
-NODE_VERSION="${VERSION:-v22.13}"          # 默认安装 LTS 版 Node
+# ---- 参数:第 1 个位置参数 = Node 版本(install.sh 以位置参数传入)----
+# 未传入(手工直接执行 bootstrap)时回退 env VERSION / json 默认
+NODE_VERSION="${1:-${VERSION:-v22.13}}"       # 默认与 json version 一致
 
-PNPMVERSION="${PNPMVERSION:-}"          # pnpm 版本
-# pnpm 安装目录（用户级）
+# ---- 由 install.sh 经 su env 前缀穿透传入;未传入(手工执行)时默认与 json 一致 ----
+NVM_DIR="${NVM_DIR:-$HOME/.nvm}"                                       # nvm 安装目录(json nvmInstallPath 为空时的默认)
+NVM_VERSION="${NVM_VERSION:-0.40.5}"                                   # 与 json nvmVersion 一致
+NVM_REPO_URL="${NVM_REPO_URL:-https://gitee.com/songtielei/nvm}"       # 与 json nvmRepoUrl 一致(默认 gitee 镜像)
+PNPM_VERSION="${PNPM_VERSION:-latest}"                                 # 与 json pnpmVersion 一致
+PNPM_REGISTRY="${PNPM_REGISTRY:-https://registry.npmmirror.com/}"      # 与 json pnpmRegistry 一致(默认 npmmirror)
+# pnpm 安装目录(用户级)
 PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
 
 
@@ -55,7 +59,7 @@ install_pnpm() {
 
     # 将 PNPM_HOME/bin 加入当前会话 PATH
     export PATH="${PNPM_HOME}/bin:${PATH}"
-    pnpm config set registry https://registry.npmmirror.com/
+    pnpm config set registry "${PNPM_REGISTRY}"
     pnpm config set store-dir "${PNPM_HOME}/store"
     echo "当前 pnpm 版本: $(pnpm -v)"
 

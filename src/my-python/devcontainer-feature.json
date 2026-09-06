@@ -1,6 +1,6 @@
 {
   "id": "my-python",
-  "version": "2.0.20",
+  "version": "2.0.21",
   "name": "Python (via uv)",
   "documentationURL": "https://github.com/songtielei/xproject/tree/main/src/my-python",
   "description": "Installs Python with uv, pipx, Ansible, and optional Python development tools.",
@@ -31,6 +31,15 @@
       "type": "string",
       "default": "flake8,autopep8,black,yapf,mypy,pydocstyle,pycodestyle,bandit,pipenv,virtualenv,pytest,pylint",
       "description": "Comma-separated list of tools to install when 'installTools' is true. Defaults to a set of common Python tools like pylint."
+    },
+    "ansibleVersion": {
+      "type": "string",
+      "proposals": [
+        "12.3.0",
+        "12.2.0"
+      ],
+      "default": "12.3.0",
+      "description": "Version of Ansible to install via pipx."
     },
     "username": {
       "type": "string",

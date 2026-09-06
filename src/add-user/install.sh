@@ -7,14 +7,20 @@
 
 # 创建非 root 用户并配置 sudo（无密码）
 # 使用环境变量设置参数，若未设置则使用默认值
-# 用法：以 root 运行，可设置 USERNAME, USER_UID, USER_GID
+# 用法：以 root 运行，可设置 USERNAME, USERUID/USER_UID, USERGID/USER_GID
+# options(devcontainer CLI 以「option key 去分隔符大写」注入):username → USERNAME,
+# userUid → USERUID,userGid → USERGID;旧下划线名保留作手工执行回退
+# 默认值与 devcontainer-feature.json 一致:UID 1000,GID automatic(跟随 UID)
 
 set -e  # 遇到错误即退出
 
 # 默认值
 USERNAME="${USERNAME:-vscode}"
-USER_UID="${USER_UID:-1000}"
-USER_GID="${USER_GID:-$USER_UID}"
+USER_UID="${USERUID:-${USER_UID:-1000}}"
+USER_GID="${USERGID:-${USER_GID:-automatic}}"
+if [ "${USER_GID}" = "automatic" ]; then
+    USER_GID="${USER_UID}"
+fi
 
 # 检查是否以 root 运行
 if [[ $EUID -ne 0 ]]; then

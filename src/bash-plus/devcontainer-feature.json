@@ -1,6 +1,6 @@
 {
     "id": "bash-plus",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "name": "Bash Plus",
     "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/bash-plus",
     "description": "Enhanced Bash development environment",
@@ -12,6 +12,21 @@
                 "latest"
             ],
             "type": "string"
+        },
+        "username": {
+            "type": "string",
+            "default": "vscode",
+            "description": "The user to install Oh My Bash for (must exist)."
+        },
+        "ohMyBashRepo": {
+            "type": "string",
+            "default": "https://gitee.com/songtielei/oh-my-bash",
+            "description": "Repository URL of Oh My Bash to clone."
+        },
+        "ohMyBashInstallScript": {
+            "type": "string",
+            "default": "https://raw.giteeusercontent.com/songtielei/oh-my-bash/raw/master/tools/install.sh",
+            "description": "URL of the Oh My Bash install script to download and run."
         }
     }
 

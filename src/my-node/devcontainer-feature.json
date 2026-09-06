@@ -1,6 +1,6 @@
 {
     "id": "my-node",
-    "version": "0.0.12",
+    "version": "0.0.13",
     "name": "Node.js (via nvm), yarn and pnpm.",
     "documentationURL": "https://github.com/devcontainers/features/tree/main/src/node",
     "description": "Installs Node.js, nvm, yarn, pnpm, and needed dependencies.",
@@ -55,6 +55,11 @@
             ],
             "default": "latest",
             "description": "Select or enter the PNPM version to install"
+        },
+        "pnpmRegistry": {
+            "type": "string",
+            "default": "https://registry.npmmirror.com/",
+            "description": "The npm registry mirror URL used by pnpm (via `pnpm config set registry`)."
         },
         "nvmVersion": {
             "type": "string",
