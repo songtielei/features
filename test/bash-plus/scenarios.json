@@ -1,0 +1,10 @@
+{
+    "default": {
+        "image": "ubuntu:noble",
+        "remoteUser": "vscode",
+        "features": {
+            "add-user": {},
+            "bash-plus": {}
+        }
+    }
+}

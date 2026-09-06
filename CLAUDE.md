@@ -83,7 +83,8 @@ Every Feature has a `devcontainer-feature.json` that declares:
   3. Define `check_packages()` (uses `dpkg -s` or `rpm -q`)
   4. Define `clean_up()` to purge package caches
 - Version resolution: `find_version_from_git_tags()` resolves `"latest"` or partial versions from git tags
-- Feature scripts are **sourced**, not executed — they must not call `exit`, only `return`
+- install.sh is **executed** by the dev container CLI as a normal bash script (running as root), so `exit` and `exec` are fine — the "sourced, never exit" pattern does not apply
+- Delegating to a non-root user (`su - <user>`) starts a login shell that **resets the environment** — option env vars do not survive. Pass options explicitly via an env prefix in the `su` command string (single-quote values, escape embedded `'` as `'\''`) or as positional args; keep any root-side work (package installs) in `install.sh` and user-state work in a `bootstrap.sh`
 
 ### common-utils
 
@@ -120,8 +121,10 @@ After any change to a Feature, bump the `version` field in its `devcontainer-fea
 
 ## Important constraints
 
-- install.sh is **sourced** by the Feature framework, not executed — never call `exit`; use `return` for early exits
+- install.sh is **executed** (not sourced) by the dev container CLI as root via bash — `exit` is the normal way to fail
+- Options from `devcontainer-feature.json` are injected as env vars whose name is the option key with separators removed and uppercased (e.g. `pipIndexUrl` → `PIPINDEXURL`, `ohMyZshRepo` → `OHMYZSHREPO`); script fallback defaults must match the json `default` (json is the single source of truth — no drift)
+- Any option consumed by code that runs under `su - <user>` must be forwarded explicitly (env prefix or positional arg); never rely on the environment surviving the login shell
 - All Feature install scripts must handle both Debian-based (apt) and RHEL-based (dnf/yum/microdnf) distros, or explicitly reject unsupported ones
 - The `install.sh` entry point should be kept simple; delegate complex logic to a separate `main.sh` or scripts in a `scripts/` directory
-- `_REMOTE_USER` is set by the dev container CLI before Feature execution, not by the Feature itself
+- `_REMOTE_USER` is set by the dev container CLI before Feature execution (it reflects the configured `remoteUser`), not by the Feature itself
 - README.md files are auto-generated from devcontainer-feature.json — do not edit them directly

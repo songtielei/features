@@ -1,0 +1,26 @@
+{
+    "default": {
+        "image": "ubuntu:noble",
+        "remoteUser": "vscode",
+        "features": {
+            "add-user": {}
+        }
+    },
+    "debian12": {
+        "image": "debian:12",
+        "remoteUser": "vscode",
+        "features": {
+            "add-user": {}
+        }
+    },
+    "custom_ids": {
+        "image": "ubuntu:noble",
+        "remoteUser": "vscode",
+        "features": {
+            "add-user": {
+                "userUid": "1001",
+                "userGid": "1001"
+            }
+        }
+    }
+}
