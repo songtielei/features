@@ -1,9 +1,9 @@
 {
     "id": "my-node",
-    "version": "0.0.13",
-    "name": "Node.js (via nvm), yarn and pnpm.",
+    "version": "0.0.14",
+    "name": "Node.js (via nvm) and pnpm.",
     "documentationURL": "https://github.com/devcontainers/features/tree/main/src/node",
-    "description": "Installs Node.js, nvm, yarn, pnpm, and needed dependencies.",
+    "description": "Installs Node.js, nvm, and pnpm.",
     "options": {
         "version": {
             "type": "string",
@@ -17,30 +17,10 @@
             "default": "v22.13",
             "description": "Select or enter a Node.js version to install"
         },
-        "nodeGypDependencies": {
-            "type": "boolean",
-            "default": true,
-            "description": "Install dependencies to compile native node modules (node-gyp)?"
-        },
         "nvmInstallPath": {
             "type": "string",
             "default": "",
             "description": "The path where NVM will be installed. If empty, defaults to ~/.nvm of the target user."
-        },
-        "npmVersion": {
-            "type": "string",
-            "proposals": [
-                "lts",
-                "latest",
-                "10.9.0",
-                "10.8.0",
-                "10.7.0",
-                "9.9.3",
-                "8.19.4",
-                "none"
-            ],
-            "default": "none",
-            "description": "Select or enter a specific NPM version to install globally. Use 'latest' for the latest version, 'none' to skip npm version update, or specify a version like '10.9.0'."
         },
         "pnpmVersion": {
             "type": "string",
@@ -70,26 +50,10 @@
             "default": "0.40.5",
             "description": "Version of NVM to install."
         },
-        "installYarnUsingApt": {
-            "type": "boolean",
-            "default": false,
-            "description": "On Debian and Ubuntu systems, you have the option to install Yarn globally via APT. If you choose not to use this option, Yarn will be set up using Corepack instead. This choice is specific to Debian and Ubuntu; for other Linux distributions, Yarn is always installed using Corepack, with a fallback to installation via NPM if an error occurs."
-        }
-        ,
         "nvmRepoUrl": {
             "type": "string",
             "default": "https://gitee.com/songtielei/nvm",
             "description": "GitHub repository URL for NVM (used to fetch the install script)."
-        },
-        "yarnAptRepoUrl": {
-            "type": "string",
-            "default": "https://dl.yarnpkg.com/debian",
-            "description": "Apt repository base URL for Yarn (used when installing via APT)."
-        },
-        "yarnAptPubkeyUrl": {
-            "type": "string",
-            "default": "https://dl.yarnpkg.com/debian/pubkey.gpg",
-            "description": "URL to the Yarn APT pubkey used to verify packages."
         }
     },
     "customizations": {

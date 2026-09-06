@@ -1,6 +1,6 @@
 {
   "id": "my-python",
-  "version": "2.0.21",
+  "version": "2.0.22",
   "name": "Python (via uv)",
   "documentationURL": "https://github.com/songtielei/xproject/tree/main/src/my-python",
   "description": "Installs Python with uv, pipx, Ansible, and optional Python development tools.",

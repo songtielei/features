@@ -68,11 +68,14 @@ updaterc "source $HOME/.venv/bin/activate"
 
 if [ "${INSTALL_PYTHON_TOOLS}" = "true" ]; then
     echo "(*) Installing Python tools via pipx..."
-    # Install each tool (skip if already installed)
+    # Install each tool (skip if already installed);单个失败记警告继续,
+    # 避免镜像/网络单点失败拖垮整个工具列表
     for util in "${DEFAULT_UTILS[@]}"; do
         if ! command -v "${util}" >/dev/null 2>&1; then
             echo "Installing ${util}..."
-            # pipx install --system-site-packages --pip-args '--no-cache-dir --force-reinstall' "${util}"
+            if ! pipx install --include-deps "${util}"; then
+                echo "警告:安装 ${util} 失败,继续下一个" >&2
+            fi
         else
             echo "${util} already installed. Skipping."
         fi

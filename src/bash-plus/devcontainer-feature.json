@@ -1,18 +1,10 @@
 {
     "id": "bash-plus",
-    "version": "0.0.4",
+    "version": "0.0.5",
     "name": "Bash Plus",
     "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/bash-plus",
     "description": "Enhanced Bash development environment",
     "options": {
-        "version": {
-            "default": "latest",
-            "description": "Select the version to install.",
-            "proposals": [
-                "latest"
-            ],
-            "type": "string"
-        },
         "username": {
             "type": "string",
             "default": "vscode",
