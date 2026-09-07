@@ -56,12 +56,8 @@ echo "Running bootstrap script as user: $USERNAME"
 ENV_PREFIX="UV_PYTHON_INSTALL_MIRROR=$(sq "$UV_PYTHON_INSTALL_MIRROR") PIP_INDEX_URL=$(sq "$PIP_INDEX_URL")"
 ENV_PREFIX="${ENV_PREFIX} PIP_TRUSTED_HOST=$(sq "$PIP_TRUSTED_HOST") ANSIBLE_VERSION=$(sq "$ANSIBLE_VERSION")"
 
-apt-get update; \
-apt-get install -y --no-install-recommends \
-    # 其它
-    python3-pip \
-    pipx \
-; \
+apt-get update;
+apt-get install -y --no-install-recommends python3-pip pipx;
 rm -rf /var/lib/apt/lists/*
 
 su - "$USERNAME" -c "${ENV_PREFIX} bash $(sq "$BOOTSTRAP_SCRIPT") $(sq "$PYTHON_VERSION") $(sq "$INSTALL_PYTHON_TOOLS") $(sq "$TOOLSTOINSTALL")"
