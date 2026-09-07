@@ -1,6 +1,6 @@
 {
   "id": "my-python",
-  "version": "2.0.23",
+  "version": "2.0.24",
   "name": "Python (via uv)",
   "description": "Installs Python with uv, pipx, Ansible, and optional Python development tools.",
   "options": {
