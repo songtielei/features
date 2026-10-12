@@ -1,13 +1,13 @@
 
-# claude-code (via npm) (claude-code)
+# Bash Plus (bash-plus)
 
-Claude Code is an agentic coding tool that lives in your terminal
+Enhanced Bash development environment
 
 ## Example Usage
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/claude-code:1": {}
+    "ghcr.io/songtielei/features/bash-plus:0": {}
 }
 ```
 
@@ -15,16 +15,12 @@ Claude Code is an agentic coding tool that lives in your terminal
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select the version to install. | string | latest |
-
-## Customizations
-
-### VS Code Extensions
-
-- `anthropic.claude-code`
+| username | The user to install Oh My Bash for (must exist). | string | vscode |
+| ohMyBashRepo | Repository URL of Oh My Bash to clone. | string | https://gitee.com/songtielei/oh-my-bash |
+| ohMyBashInstallScript | URL of the Oh My Bash install script to download and run. | string | https://raw.giteeusercontent.com/songtielei/oh-my-bash/raw/master/tools/install.sh |
 
 
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/bash-plus/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

@@ -1,22 +1,13 @@
 
-# Node.js (via nvm), yarn and pnpm (node)
+# Node.js (via nvm) and pnpm. (my-node)
 
-Installs Node.js, nvm, yarn, pnpm, and needed dependencies.
+Installs Node.js, nvm, and pnpm.
 
 ## Example Usage
 
 ```json
 "features": {
-    "ghcr.io/devcontainers/features/node:2": {}
-}
-```
-
-```json
-"features": {
-    "ghcr.io/devcontainers/features/node:2": {
-        "version": "20",
-        "npmVersion": "10.8.0"
-    }
+    "ghcr.io/songtielei/features/my-node:0": {}
 }
 ```
 
@@ -24,13 +15,12 @@ Installs Node.js, nvm, yarn, pnpm, and needed dependencies.
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select or enter a Node.js version to install | string | lts |
-| nodeGypDependencies | Install dependencies to compile native node modules (node-gyp)? | boolean | true |
-| nvmInstallPath | The path where NVM will be installed. | string | /usr/local/share/nvm |
-| npmVersion | Select or enter a specific NPM version to install globally. Use 'latest' for the latest version, 'none' to skip npm version update, or specify a version like '10.9.0'. | string | none |
+| version | Select or enter a Node.js version to install | string | v22.13 |
+| nvmInstallPath | The path where NVM will be installed. If empty, defaults to ~/.nvm of the target user. | string | - |
 | pnpmVersion | Select or enter the PNPM version to install | string | latest |
-| nvmVersion | Version of NVM to install. | string | latest |
-| installYarnUsingApt | On Debian and Ubuntu systems, you have the option to install Yarn globally via APT. If you choose not to use this option, Yarn will be set up using Corepack instead. This choice is specific to Debian and Ubuntu; for other Linux distributions, Yarn is always installed using Corepack, with a fallback to installation via NPM if an error occurs. | boolean | false |
+| pnpmRegistry | The npm registry mirror URL used by pnpm (via `pnpm config set registry`). | string | https://registry.npmmirror.com/ |
+| nvmVersion | Version of NVM to install. | string | 0.40.5 |
+| nvmRepoUrl | GitHub repository URL for NVM (used to fetch the install script). | string | https://gitee.com/songtielei/nvm |
 
 ## Customizations
 
@@ -69,4 +59,4 @@ Debian/Ubuntu, RedHat Enterprise Linux, Fedora, Alma, and Rocky Linux distributi
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/devcontainers/features/blob/main/src/node/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/my-node/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._

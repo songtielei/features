@@ -1,5 +1,5 @@
 
-# claude-code (via npm) (claude-code)
+# claude-code (claude-code)
 
 Claude Code is an agentic coding tool that lives in your terminal
 
@@ -7,7 +7,7 @@ Claude Code is an agentic coding tool that lives in your terminal
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/claude-code:1": {}
+    "ghcr.io/songtielei/features/claude-code:2": {}
 }
 ```
 
@@ -27,4 +27,4 @@ Claude Code is an agentic coding tool that lives in your terminal
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/songtielei/features/blob/main/src/claude-code/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
