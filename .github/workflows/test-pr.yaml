@@ -22,6 +22,7 @@ jobs:
             my-node: ./**/my-node/**
             my-python: ./**/my-python/**
             sshd: ./**/sshd/**
+            web-terminal: ./**/web-terminal/**
 
       - uses: dorny/paths-filter@v4
         id: filter-autogen

@@ -1,0 +1,6 @@
+{
+    "id": "web-terminal",
+    "version": "0.0.1",
+    "name": "Web Terminal (ttyd)",
+    "description": "Installs the bundled ttyd static binary — a browser terminal server. Used by the platform's appstack-level dev environment as its browser terminal. No download at install time."
+}

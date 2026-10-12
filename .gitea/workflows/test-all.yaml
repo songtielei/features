@@ -43,6 +43,7 @@ jobs:
           - "my-node"
           - "my-python"
           - "sshd"
+          - "web-terminal"
     steps:
       - uses: actions/checkout@v6
 

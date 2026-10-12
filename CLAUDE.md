@@ -56,9 +56,11 @@ devcontainer features test --global-scenarios-only .
 
 ### Validate metadata
 
+Schema 校验在 CI 里跑（`validate-metadata-files.yml`，用 `devcontainers/action@v1` 的 `validate-only`）。本地没有对应的 `devcontainer features validate` 子命令（CLI 0.89.0 起已不存在），最接近的做法是打包某个 feature——`devcontainer-feature.json` 格式不对或 `id` 与目录名不符会在这里失败：
+
 ```bash
-# Validate devcontainer-feature.json files
-devcontainer features validate ./src
+# Package a feature (fails on malformed/misnamed devcontainer-feature.json)
+devcontainer features package ./src/<feature> -o /tmp/feature-out
 ```
 
 ## Architecture & Conventions

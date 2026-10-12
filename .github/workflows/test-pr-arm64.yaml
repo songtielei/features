@@ -16,6 +16,8 @@ on:
       - "test/my-python/**"
       - "src/sshd/**"
       - "test/sshd/**"
+      - "src/web-terminal/**"
+      - "test/web-terminal/**"
 
 jobs:
   detect-changes:
@@ -37,6 +39,7 @@ jobs:
             my-node: ./**/my-node/**
             my-python: ./**/my-python/**
             sshd: ./**/sshd/**
+            web-terminal: ./**/web-terminal/**
 
       - uses: dorny/paths-filter@v4
         id: filter-autogen
